@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hà Trí Dũng (Bravy) — The Portfolio 2026</title>
+  <meta name="description" content="Personal Portfolio của Hà Trí Dũng (Bravy) — Học sinh lớp 10A10, Trường THPT Lê Quý Đôn. No Limits to What I Can Become." />
+
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & CSS VARIABLES (Lấy cảm hứng trực tiếp từ ảnh mẫu)
+       ========================================================================== */
+    :root {
+      --bg-primary: #0e0e0e;
+      --bg-secondary: #151515;
+      --bg-card: #1a1a1a;
+      --bg-elevated: #222222;
+      --text-primary: #f5f2e9;
+      --text-secondary: #b5afa4;
+      --text-muted: #7b766d;
+      --accent-red: #951516;
+      --accent-red-hover: #b81c1d;
+      --accent-red-soft: rgba(149, 21, 22, 0.18);
+      --border-subtle: rgba(245, 242, 233, 0.1);
+      --border-strong: rgba(245, 242, 233, 0.22);
+
+      --font-display: 'Oswald', sans-serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1240px;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Film Grain Overlay như phong cách tạp chí ảnh */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: radial-gradient(#f5f2e9 0.75px, transparent 0.75px);
+      background-size: 4px 4px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 96px 0;
+      scroll-margin-top: 76px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    section:first-of-type {
+      border-top: none;
+    }
+
+    /* ==========================================================================
+       2. NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(14, 14, 14, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-year {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    .nav-divider {
+      width: 18px;
+      height: 1px;
+      background: var(--accent-red);
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .nav-alias {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent-red);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-edit-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-card);
+      transition: all var(--transition);
+    }
+
+    .btn-edit-toggle:hover {
+      border-color: var(--accent-red);
+      background: var(--accent-red-soft);
+    }
+
+    .btn-edit-toggle.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(149, 21, 22, 0.45);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-toggle span {
+      width: 18px;
+      height: 1.5px;
+      background: var(--text-primary);
+      transition: 0.3s;
+    }
+
+    /* Edit Toolbar (Hiển thị khi bật Edit Mode) */
+    .edit-toolbar {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 950;
+      background: rgba(24, 24, 24, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--accent-red);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 40px);
+    }
+
+    body.edit-mode .edit-toolbar {
+      display: flex;
+    }
+
+    .edit-toolbar-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .btn-tool {
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      transition: all 0.2s;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--text-primary);
+    }
+
+    .btn-tool-danger {
+      border-color: rgba(184, 28, 29, 0.6);
+      color: #ff8b8b;
+    }
+
+    .btn-tool-danger:hover {
+      background: var(--accent-red);
+      color: #fff;
+    }
+
+    /* Editable indicators */
+    body.edit-mode [data-editable] {
+      outline: 1px dashed rgba(245, 242, 233, 0.35);
+      outline-offset: 4px;
+      border-radius: 3px;
+      cursor: text;
+      transition: outline-color 0.2s;
+    }
+
+    body.edit-mode [data-editable]:focus {
+      outline: 1.5px solid var(--accent-red-hover);
+      background: rgba(149, 21, 22, 0.08);
+    }
+
+    .edit-only {
+      display: none !important;
+    }
+
+    body.edit-mode .edit-only {
+      display: inline-flex !important;
+    }
+
+    body.edit-mode .edit-only-block {
+      display: block !important;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION (Thiết kế chuẩn theo ảnh mẫu input_file_0.png)
+       ========================================================================== */
+    .hero {
+      padding: 120px 0 80px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-name-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(3.8rem, 8.6vw, 7.2rem);
+      line-height: 0.94;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .hero-star {
+      position: absolute;
+      top: 12%;
+      right: -105px;
+      width: 82px;
+      height: 82px;
+      color: var(--text-primary);
+      animation: gentleFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(8deg) translateY(-6px); }
+    }
+
+    /* "THE Portfolio" Lockup giống ảnh mẫu */
+    .hero-portfolio-lockup {
+      display: flex;
+      align-items: baseline;
+      margin-top: -12px;
+      position: relative;
+      z-index: 3;
+      flex-wrap: wrap;
+    }
+
+    .hero-the {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      color: var(--accent-red);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-right: 4px;
+      align-self: center;
+      transform: translateY(-8px);
+    }
+
+    .hero-p-script {
+      font-family: var(--font-script);
+      font-size: clamp(5.2rem, 11vw, 9.2rem);
+      color: var(--accent-red);
+      line-height: 0.72;
+      margin-right: -6px;
+      font-weight: 400;
+      user-select: none;
+    }
+
+    .hero-ortfolio {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(3.3rem, 7.3vw, 6.2rem);
+      color: var(--accent-red);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-meta-bar {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-red);
+    }
+
+    .hero-cta-group {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-red-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 400;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background: rgba(245, 242, 233, 0.06);
+    }
+
+    /* Hero Collage bên phải (3 khung ảnh xếp lớp hơi nghiêng như ảnh mẫu) */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .collage-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: 410px;
+      margin-bottom: 26px;
+    }
+
+    .collage-card {
+      position: absolute;
+      background: #191919;
+      border: 1px solid rgba(245, 242, 233, 0.14);
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72);
+      transition: transform var(--transition), z-index 0s;
+    }
+
+    .collage-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    .collage-card:hover img {
+      filter: grayscale(15%) contrast(1.04);
+      transform: scale(1.03);
+    }
+
+    .collage-card-1 {
+      width: 54%;
+      height: 82%;
+      left: 0;
+      top: 4%;
+      z-index: 3;
+      transform: rotate(-5.5deg);
+    }
+
+    .collage-card-2 {
+      width: 46%;
+      height: 76%;
+      left: 34%;
+      top: 6%;
+      z-index: 2;
+      transform: rotate(2deg);
+    }
+
+    .collage-card-3 {
+      width: 44%;
+      height: 70%;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      transform: rotate(13deg);
+    }
+
+    .collage-card:hover {
+      z-index: 5;
+      transform: rotate(0deg) translateY(-6px);
+    }
+
+    .collage-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      background: linear-gradient(145deg, #1b1b1b, #121212);
+      font-size: 0.78rem;
+      gap: 8px;
+    }
+
+    .upload-overlay-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(14, 14, 14, 0.88);
+      border: 1px solid var(--accent-red);
+      color: #fff;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       4. SHARED SECTION HEADERS & CARDS
+       ========================================================================== */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-red-hover);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent-red);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      max-width: 480px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       5. HOME CONTENT (Giới thiệu, Châm ngôn, Phản tư, Thông điệp, Mục tiêu)
+       ========================================================================== */
+    .home-narrative {
+      padding-top: 72px;
+    }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .bio-card h3,
+    .motto-card h3,
+    .reflection-card h3,
+    .vision-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .bio-class-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--accent-red-soft);
+      border-left: 3px solid var(--accent-red);
+      padding: 6px 14px;
+      margin-bottom: 18px;
+    }
+
+    .prose-text {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    .prose-text + .prose-text {
+      margin-top: 14px;
+    }
+
+    .motto-card {
+      background: linear-gradient(160deg, #1b1515 0%, #161616 100%);
+      border-color: rgba(149, 21, 22, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .quote-author {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-red-hover);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .motto-meaning-box {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .motto-meaning-box h4 {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .reflection-vision-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+    }
+
+    .reflection-highlight {
+      margin: 18px 0;
+      padding: 16px 20px;
+      background: rgba(245, 242, 233, 0.03);
+      border-left: 2px solid var(--accent-red);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .vision-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .message-banner {
+      background: var(--accent-red);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .message-banner span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    .message-banner blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* ==========================================================================
+       6. SECTION 2: HỌC TẬP & CHUYÊN MÔN
+       ========================================================================== */
+    .academics-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+
+    .grade-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+
+    .grade-table th,
+    .grade-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .grade-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .grade-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grade-table tbody tr:hover {
+      background: rgba(245, 242, 233, 0.025);
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(245, 242, 233, 0.07);
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .table-actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .awards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .award-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .media-thumb-box {
+      width: 92px;
+      height: 92px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-secondary);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .media-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-thumb-placeholder {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding: 6px;
+      line-height: 1.3;
+    }
+
+    /* ==========================================================================
+       7. MEDIA & PROJECT CARDS (Sections 3, 4, 5, 6)
+       ========================================================================== */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .showcase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .media-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(145deg, #171717, #111111);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-slot img,
+    .media-slot video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-slot-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      gap: 10px;
+    }
+
+    .media-slot-empty svg {
+      width: 34px;
+      height: 34px;
+      opacity: 0.6;
+    }
+
+    .media-slot-empty span {
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .media-slot-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 4;
+    }
+
+    .btn-mini {
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      border-radius: 999px;
+      background: rgba(14, 14, 14, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      backdrop-filter: blur(6px);
+      transition: all 0.2s;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--accent-red);
+      background: var(--accent-red);
+    }
+
+    .showcase-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-red-hover);
+    }
+
+    .date-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .showcase-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .showcase-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .showcase-meta strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .showcase-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    /* Filter Tabs for Ngoại khóa */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      transition: all 0.25s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+
+    .add-item-bar {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       8. CONTACT & FOOTER
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .contact-info-card {
+      background: linear-gradient(155deg, #1b1414 0%, #141414 100%);
+      border: 1px solid rgba(149, 21, 22, 0.35);
+      border-radius: var(--radius-md);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .contact-value:hover {
+      color: var(--accent-red-hover);
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.25s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-red);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       9. LIGHTBOX & TOAST & SCROLL ANIMATION
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 960px;
+      max-height: 88vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-content img,
+    .lightbox-content video {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-red);
+      color: var(--text-primary);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      z-index: 2500;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(14, 14, 14, 0.98);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        padding: 20px 24px;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .hero-grid,
+      .bio-grid,
+      .reflection-vision-grid,
+      .academics-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        align-items: flex-start;
+      }
+
+      .hero-tagline {
+        text-align: left;
+      }
+
+      .hero-star {
+        right: -68px;
+        width: 58px;
+        height: 58px;
+      }
+
+      .cards-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 68px 0;
+      }
+
+      .hero {
+        padding-top: 104px;
+      }
+
+      .hero-star {
+        display: none;
+      }
+
+      .collage-stage {
+        height: 300px;
+      }
+
+      .cards-grid-3,
+      .cards-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .award-card {
+        grid-template-columns: 1fr;
+      }
+
+      .media-thumb-box {
+        width: 100%;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input dùng chung cho chức năng Upload ảnh/video -->
+  <input type="file" id="globalFileInput" hidden />
+  <input type="file" id="importJsonInput" accept="application/json" hidden />
+
+  <!-- ======================================================================
+       NAVIGATION BAR
+       ====================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-brand">
+        <span class="nav-year">2026</span>
+        <span class="nav-divider"></span>
+        <span class="nav-alias">Bravy</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#academics">Học tập</a></li>
+        <li><a href="#projects">Dự án</a></li>
+        <li><a href="#activities">Ngoại khóa</a></li>
+        <li><a href="#skills">Ngoại ngữ & Tin học</a></li>
+        <li><a href="#ethics">Cộng đồng</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-edit-toggle" id="editModeBtn" type="button" title="Bật chế độ tự chỉnh sửa và tải ảnh/video">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span id="editModeBtnText">Chỉnh sửa</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Toolbar khi ở chế độ Edit Mode -->
+  <div class="edit-toolbar">
+    <span class="edit-toolbar-label">Đang ở chế độ chỉnh sửa (Tự động lưu)</span>
+    <button class="btn-tool" type="button" onclick="exportPortfolioData()">Xuất JSON</button>
+    <button class="btn-tool" type="button" onclick="document.getElementById('importJsonInput').click()">Nhập JSON</button>
+    <button class="btn-tool btn-tool-danger" type="button" onclick="resetPortfolioData()">Khôi phục mặc định</button>
+  </div>
+
+  <!-- ======================================================================
+       1. HOME — HERO & IDENTITY (Đúng bố cục & màu sắc ảnh mẫu)
+       ====================================================================== -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Bên trái: Typographic lockup HÀ TRÍ DŨNG + THE Portfolio -->
+          <div class="hero-left">
+            <div class="hero-name-wrap">
+              <h1 class="hero-name">HÀ TRÍ<br />DŨNG</h1>
+              <!-- Ngôi sao editorial vẽ tay giống ảnh mẫu -->
+              <svg class="hero-star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round">
+                <path d="M50 8 L46 90" />
+                <path d="M12 28 L88 68" />
+                <path d="M84 18 L18 82" />
+                <path d="M22 54 L78 44" />
+              </svg>
+            </div>
+
+            <div class="hero-portfolio-lockup" aria-label="The Portfolio">
+              <span class="hero-the">THE</span>
+              <span class="hero-p-script">P</span>
+              <span class="hero-ortfolio">ortfolio</span>
+            </div>
+
+            <div class="hero-meta-bar">
+              <span class="hero-badge"><span class="dot"></span> Học sinh lớp 10A10 — Trường THPT Lê Quý Đôn</span>
+              <span class="hero-badge">Call me: <strong>Bravy</strong></span>
+            </div>
+
+            <div class="hero-cta-group">
+              <a href="#home-details" class="btn-primary">Khám phá câu chuyện</a>
+              <a href="#projects" class="btn-outline">Xem Dự án học tập</a>
+            </div>
+          </div>
+
+          <!-- Bên phải: 3 khung ảnh Collage xếp nghiêng + Tagline -->
+          <div class="hero-right">
+            <div class="collage-stage">
+              <div class="collage-card collage-card-1" data-hero-slot="0">
+                <div class="collage-placeholder">
+                  <span>Khung ảnh 01<br />(Chân dung chính)</span>
+                </div>
+                <button class="upload-overlay-btn edit-only" type="button" onclick="uploadHeroImage(0)">Tải ảnh 1</button>
+              </div>
+
+              <div class="collage-card collage-card-2" data-hero-slot="1">
+                <div class="collage-placeholder">
+                  <span>Khung ảnh 02<br />(Thể thao / Hoạt động)</span>
+                </div>
+                <button class="upload-overlay-btn edit-only" type="button" onclick="uploadHeroImage(1)">Tải ảnh 2</button>
+              </div>
+
+              <div class="collage-card collage-card-3" data-hero-slot="2">
+                <div class="collage-placeholder">
+                  <span>Khung ảnh 03<br />(Phong cách cá nhân)</span>
+                </div>
+                <button class="upload-overlay-btn edit-only" type="button" onclick="uploadHeroImage(2)">Tải ảnh 3</button>
+              </div>
+            </div>
+
+            <p class="hero-tagline" data-editable data-key="heroTagline">No Limits to What I Can Become.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần nội dung chi tiết của mục Home -->
+    <section class="home-narrative" id="home-details">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">01 / Giới thiệu & Tự phản tư</div>
+            <h2 class="section-title">Chân dung & Tư duy</h2>
+          </div>
+          <p class="section-subtitle">Hành trình khám phá bản thân, tích lũy tri thức và kiến tạo giá trị bền vững.</p>
+        </div>
+
+        <!-- Hàng 1: Giới thiệu bản thân + Châm ngôn sống -->
+        <div class="bio-grid">
+          <article class="card bio-card reveal">
+            <h3>HÀ TRÍ DŨNG</h3>
+            <div class="bio-class-tag" data-editable data-key="bioClass">Học sinh lớp 10A10 – Trường THPT Lê Quý Đôn</div>
+            <p class="prose-text" data-editable data-key="bioP1">
+              Tôi là Hà Trí Dũng, hiện đang là học sinh lớp 10A10 tại Trường THPT Lê Quý Đôn. Tôi xem tuổi trẻ là khoảng thời gian quý giá để khám phá bản thân, tích lũy tri thức và không ngừng thử thách những giới hạn của chính mình.
+            </p>
+            <p class="prose-text" data-editable data-key="bioP2">
+              Tôi không cho rằng bản thân đã có đủ câu trả lời cho mọi điều, nhưng luôn sẵn sàng đặt ra những câu hỏi mới, đón nhận những trải nghiệm mới và học hỏi từ cả thành công lẫn thất bại. Bởi tôi tin rằng, giá trị của một người không chỉ được đo bằng những gì họ đạt được, mà còn nằm ở cách họ trưởng thành qua từng chặng đường.
+            </p>
+          </article>
+
+          <article class="card motto-card reveal">
+            <div>
+              <div class="section-eyebrow">Châm ngôn sống</div>
+              <p class="quote-text" data-editable data-key="mottoQuote">
+                “Nhiều thất bại trong cuộc sống xảy ra khi con người bỏ cuộc vì không nhận ra mình đã đến gần thành công đến nhường nào.”
+              </p>
+              <div class="quote-author" data-editable data-key="mottoAuthor">— THOMAS EDISON (CÂU NÓI ĐƯỢC GÁN CHO ÔNG)</div>
+            </div>
+
+            <div class="motto-meaning-box">
+              <h4>Ý nghĩa đối với tôi</h4>
+              <p class="prose-text" data-editable data-key="mottoMeaning">
+                Tôi tin rằng thành công không phải lúc nào cũng đến sau những bước tiến dài, mà đôi khi chỉ cách chúng ta một chút kiên trì nữa. Thất bại không nhất thiết là dấu chấm hết, mà có thể là phép thử của lòng quyết tâm và sự bền bỉ. Vì vậy, tôi chọn tiếp tục cố gắng, ngay cả khi kết quả chưa xuất hiện như mong đợi.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Hàng 2: Nhìn lại để tiến xa hơn + Thông điệp & Mục tiêu -->
+        <div class="reflection-vision-grid">
+          <article class="card reflection-card reveal">
+            <div class="section-eyebrow">Tự phản tư</div>
+            <h3>NHÌN LẠI ĐỂ TIẾN XA HƠN</h3>
+            <p class="prose-text" data-editable data-key="reflectP1">
+              Hoàn thiện Portfolio này là dịp để tôi nhìn lại bản thân qua những trải nghiệm, hoạt động và kiến thức đã tích lũy. Trong quá trình thực hiện, tôi nhận ra rằng mình vẫn còn nhiều điều chưa biết, nhiều kỹ năng cần trau dồi và không ít giới hạn cần vượt qua.
+            </p>
+            <div class="reflection-highlight" data-editable data-key="reflectP2">
+              <strong>Tự phản tư:</strong> Tôi cũng hiểu rằng sự trưởng thành không đến từ việc chỉ nhìn vào những thành tích đã đạt được, mà còn bắt nguồn từ khả năng nhìn nhận thiếu sót, tiếp thu góp ý và chủ động thay đổi.
+            </div>
+            <p class="prose-text" data-editable data-key="reflectP3">
+              Portfolio này không phải là bản tổng kết cuối cùng về con người tôi, mà là một dấu mốc ghi lại phiên bản hiện tại của chính mình. Tôi hy vọng khi nhìn lại những trang viết này trong tương lai, tôi có thể nhận ra mình đã tiến xa đến đâu, đã học được những gì và vẫn giữ được tinh thần không ngừng khám phá, học hỏi.
+            </p>
+          </article>
+
+          <div class="vision-stack reveal">
+            <div class="message-banner">
+              <span>Thông điệp của tôi</span>
+              <blockquote data-editable data-key="personalMessage">“Dám nghĩ khác, dám làm lớn, dám kiến tạo.”</blockquote>
+            </div>
+
+            <article class="card vision-card" style="flex: 1;">
+              <div class="section-eyebrow">Định hướng tương lai</div>
+              <h3>Mục tiêu trong cuộc sống</h3>
+              <p class="prose-text" data-editable data-key="lifeGoal">
+                “Tôi không chỉ hướng đến việc trở thành một doanh nhân thành đạt, mà còn mong muốn xây dựng và sở hữu nhiều doanh nghiệp công nghệ có giá trị, tạo ra những sản phẩm mang tính đổi mới và đóng góp thiết thực cho xã hội. Với tôi, thành công không đơn thuần là vị thế hay tài sản, mà còn là những giá trị bền vững được kiến tạo.”
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. HỌC TẬP & CHUYÊN MÔN
+         ====================================================================== -->
+    <section id="academics">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">02 / Học tập & Chuyên môn</div>
+            <h2 class="section-title">Bảng điểm & Thành tích</h2>
+          </div>
+          <p class="section-subtitle">Tổng hợp kết quả học tập các bộ môn, danh hiệu học sinh giỏi, giấy khen và giải thưởng chuyên môn.</p>
+        </div>
+
+        <div class="academics-layout">
+          <!-- Bảng điểm các môn học -->
+          <div class="table-wrapper reveal">
+            <div class="table-actions-bar">
+              <strong style="font-size: 0.92rem;" data-editable data-key="transcriptTitle">Bảng điểm lớp 10A10 (Mẫu cập nhật)</strong>
+              <button class="btn-mini edit-only" type="button" onclick="addGradeRow()">+ Thêm môn học</button>
+            </div>
+            <table class="grade-table">
+              <thead>
+                <tr>
+                  <th>Môn học</th>
+                  <th>Học kỳ I</th>
+                  <th>Học kỳ II</th>
+                  <th>Cả năm / Ghi chú</th>
+                  <th class="edit-only">Xóa</th>
+                </tr>
+              </thead>
+              <tbody id="gradesTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Khung Giấy khen, Giải thưởng bộ môn, Học sinh giỏi -->
+          <div class="reveal">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="font-family: var(--font-serif); font-size: 1.45rem;">Giấy khen & Giải thưởng</h3>
+              <button class="btn-mini edit-only" type="button" onclick="addAwardItem()">+ Thêm giải thưởng</button>
+            </div>
+            <div class="awards-stack" id="awardsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. DỰ ÁN HỌC TẬP
+         ====================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">03 / Dự án học tập</div>
+            <h2 class="section-title">Sản phẩm & Thực nghiệm</h2>
+          </div>
+          <p class="section-subtitle">Các dự án cá nhân và làm việc nhóm đã tham gia, kèm vai trò, nhiệm vụ và hình ảnh/video minh họa sản phẩm.</p>
+        </div>
+
+        <div class="cards-grid-3 reveal" id="projectsContainer"></div>
+
+        <div class="add-item-bar">
+          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('projects')">+ Thêm khung Dự án học tập</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. HOẠT ĐỘNG NGOẠI KHÓA & KỸ NĂNG XÃ HỘI
+         ====================================================================== -->
+    <section id="activities">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">04 / Hoạt động ngoại khóa & Kỹ năng xã hội</div>
+            <h2 class="section-title">Trải nghiệm & Kết nối</h2>
+          </div>
+          <p class="section-subtitle">Câu lạc bộ, hoạt động Đoàn - Hội, văn nghệ, thể thao và các minh chứng tham gia thực tế.</p>
+        </div>
+
+        <div class="filter-tabs reveal" id="activityFilters">
+          <button class="filter-btn active" data-filter="all">Tất cả</button>
+          <button class="filter-btn" data-filter="Câu lạc bộ">Câu lạc bộ</button>
+          <button class="filter-btn" data-filter="Đoàn - Hội">Đoàn - Hội</button>
+          <button class="filter-btn" data-filter="Văn nghệ">Văn nghệ</button>
+          <button class="filter-btn" data-filter="Thể thao">Thể thao</button>
+        </div>
+
+        <div class="cards-grid-2 reveal" id="activitiesContainer"></div>
+
+        <div class="add-item-bar">
+          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('activities')">+ Thêm Hoạt động ngoại khóa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. NGOẠI NGỮ & TIN HỌC
+         ====================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">05 / Ngoại ngữ & Tin học</div>
+            <h2 class="section-title">Chứng chỉ & Năng lực số</h2>
+          </div>
+          <p class="section-subtitle">Kết quả đánh giá năng lực ngoại ngữ, tin học và chứng chỉ công nghệ đã tích lũy.</p>
+        </div>
+
+        <div class="cards-grid-2 reveal" id="skillsContainer"></div>
+
+        <div class="add-item-bar">
+          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('skills')">+ Thêm Chứng chỉ Ngoại ngữ / Tin học</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. ĐẠO ĐỨC CHÍNH TRỊ & THIỆN NGUYỆN
+         ====================================================================== -->
+    <section id="ethics">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">06 / Đạo đức chính trị & Thiện nguyện</div>
+            <h2 class="section-title">Trách nhiệm cộng đồng</h2>
+          </div>
+          <p class="section-subtitle">Hoạt động cộng đồng, công tác xã hội, tình nguyện và giấy xác nhận tham gia.</p>
+        </div>
+
+        <div class="cards-grid-2 reveal" id="ethicsContainer"></div>
+
+        <div class="add-item-bar">
+          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('ethics')">+ Thêm Hoạt động Thiện nguyện / Xác nhận</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Kết nối</div>
+            <h2 class="section-title">Liên hệ với Bravy</h2>
+          </div>
+          <p class="section-subtitle">Sẵn sàng trao đổi về học tập, dự án công nghệ và các hoạt động cộng đồng.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card reveal">
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px;">Thông tin liên hệ</h3>
+              <p class="prose-text">Nếu bạn muốn kết nối, hợp tác thực hiện dự án học tập hoặc trao đổi ý tưởng mới, đừng ngần ngại liên hệ trực tiếp với mình.</p>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label">Call me</span>
+                  <span class="contact-value">Bravy (Hà Trí Dũng)</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label">Số điện thoại</span>
+                  <a href="tel:0888102612" class="contact-value">0888102612</a>
+                </div>
+                <button class="btn-mini" type="button" onclick="copyText('0888102612')">Sao chép</button>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label">Gmail</span>
+                  <a href="mailto:hatridung.bb@gmail.com" class="contact-value">hatridung.bb@gmail.com</a>
+                </div>
+                <button class="btn-mini" type="button" onclick="copyText('hatridung.bb@gmail.com')">Sao chép</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <h3 style="font-family: var(--font-serif); font-size: 1.55rem;">Gửi lời nhắn nhanh</h3>
+            <div class="form-group">
+              <label for="senderName">Tên của bạn</label>
+              <input class="form-control" id="senderName" type="text" placeholder="Nhập họ và tên..." required />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email liên hệ</label>
+              <input class="form-control" id="senderEmail" type="email" placeholder="example@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Nội dung lời nhắn</label>
+              <textarea class="form-control" id="senderMessage" rows="4" placeholder="Lời nhắn dành cho Bravy..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="justify-content:center;">Gửi qua Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Hà Trí Dũng (Bravy) — Lớp 10A10, Trường THPT Lê Quý Đôn.</span>
+      <span style="font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--text-secondary);">No Limits to What I Can Become.</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal xem phóng to ảnh/video -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Đóng">×</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ======================================================================
+       JAVASCRIPT — DỮ LIỆU MẪU, RENDER & TRÌNH CHỈNH SỬA TRỰC QUAN
+       ====================================================================== -->
+  <script>
+    const STORAGE_KEY = 'bravy_portfolio_v1';
+
+    // Dữ liệu mặc định (Không bịa đặt thành tích cá nhân, để sẵn khung mẫu thực tế dễ cập nhật)
+    const defaultData = {
+      texts: {},
+      heroImages: ["", "", ""],
+      grades: [
+        { subject: "Toán học", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "Môn trọng tâm" },
+        { subject: "Ngữ văn", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
+        { subject: "Tiếng Anh", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
+        { subject: "Tin học", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "Định hướng công nghệ" },
+        { subject: "Vật lý", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
+        { subject: "Hóa học", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
+        { subject: "Lịch sử & Địa lý", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" }
+      ],
+      awards: [
+        {
+          title: "[Danh hiệu Học sinh giỏi / Học tập]",
+          meta: "Năm học 2025 – 2026 • Lớp 10A10",
+          desc: "Khung lưu trữ giấy khen danh hiệu học sinh giỏi. Bật chế độ Chỉnh sửa để tải ảnh giấy khen và điền thông tin thực tế.",
+          media: ""
+        },
+        {
+          title: "[Giải thưởng bộ môn / Kỳ thi học thuật]",
+          meta: "Cấp Trường / Cụm / Thành phố",
+          desc: "Khung lưu trữ bằng khen, giấy chứng nhận giải thưởng các môn học chuyên môn.",
+          media: ""
+        }
+      ],
+      projects: [
+        {
+          tag: "Dự án mẫu #01",
+          date: "2026",
+          title: "[Tên dự án học tập 01]",
+          role: "[Vai trò của bạn: Trưởng nhóm / Thiết kế / Lập trình...]",
+          task: "[Mô tả nhiệm vụ chính bạn đã đảm nhận trong dự án]",
+          desc: "Bấm vào 'Chỉnh sửa' trên thanh menu để tải lên ảnh hoặc video minh họa sản phẩm dự án và điền nội dung chi tiết.",
+          media: "",
+          mediaType: ""
+        },
+        {
+          tag: "Dự án mẫu #02",
+          date: "2026",
+          title: "[Tên dự án học tập 02]",
+          role: "[Vai trò của bạn]",
+          task: "[Nhiệm vụ cụ thể & kết quả sản phẩm]",
+          desc: "Hỗ trợ tải lên cả hình ảnh (.jpg, .png, .webp) và video demo (.mp4, .webm) trực tiếp từ máy tính.",
+          media: "",
+          mediaType: ""
+        },
+        {
+          tag: "Dự án mẫu #03",
+          date: "2026",
+          title: "[Tên dự án học tập 03]",
+          role: "[Vai trò của bạn]",
+          task: "[Nhiệm vụ cụ thể & bài học rút ra]",
+          desc: "Bạn có thể thêm nhiều dự án hơn bằng nút '+ Thêm khung Dự án học tập' khi bật chế độ chỉnh sửa.",
+          media: "",
+          mediaType: ""
+        }
+      ],
+      activities: [
+        {
+          tag: "Câu lạc bộ",
+          date: "2025 – 2026",
+          title: "[Tên Câu lạc bộ tham gia]",
+          role: "[Thành viên / Ban chuyên môn / Điều phối]",
+          task: "[Kỹ năng rèn luyện: Làm việc nhóm, giao tiếp, tổ chức...]",
+          desc: "Tải lên hình ảnh hoặc video minh chứng hoạt động CLB tại khung phía trên.",
+          media: "",
+          mediaType: ""
+        },
+        {
+          tag: "Đoàn - Hội",
+          date: "2025 – 2026",
+          title: "[Hoạt động Đoàn - Hội tại THPT Lê Quý Đôn]",
+          role: "[Vai trò tham gia]",
+          task: "[Nội dung đóng góp & kỹ năng xã hội]",
+          desc: "Ghi nhận quá trình tham gia phong trào thanh niên, sự kiện trường lớp.",
+          media: "",
+          mediaType: ""
+        },
+        {
+          tag: "Văn nghệ",
+          date: "2025 – 2026",
+          title: "[Chương trình Văn nghệ / Sự kiện]",
+          role: "[Vai trò biểu diễn / Hậu cần]",
+          task: "[Mô tả tiết mục hoặc đóng góp]",
+          desc: "Lưu trữ khoảnh khắc sân khấu và trải nghiệm tập luyện cùng tập thể 10A10.",
+          media: "",
+          mediaType: ""
+        },
+        {
+          tag: "Thể thao",
+          date: "2025 – 2026",
+          title: "[Giải đấu / Bộ môn Thể thao yêu thích]",
+          role: "[Vận động viên / Thành viên đội bóng]",
+          task: "[Tinh thần đồng đội, rèn luyện thể chất & kỷ luật]",
+          desc: "Khung tải ảnh/video thi đấu thể thao hoặc giấy chứng nhận phong trào.",
+          media: "",
+          mediaType: ""
+        }
+      ],
+      skills: [
+        {
+          tag: "Ngoại ngữ",
+          date: "[Năm cấp]",
+          title: "[Chứng chỉ / Đánh giá năng lực Ngoại ngữ]",
+          role: "Mức độ / Điểm số: [Cập nhật kết quả]",
+          task: "Đơn vị cấp / Đánh giá: [IELTS / Cambridge / Trường...]",
+          desc: "Tải ảnh chụp chứng chỉ hoặc bảng điểm đánh giá năng lực ngoại ngữ vào khung bên trên.",
+          media: "",
+          mediaType: ""
+        },
+        {
+          tag: "Tin học",
+          date: "[Năm cấp]",
+          title: "[Chứng chỉ / Năng lực Tin học & Công nghệ]",
+          role: "Lĩnh vực: [MOS / IC3 / Lập trình / Thiết kế...]",
+          task: "Kết quả / Xếp loại: [Cập nhật kết quả]",
+          desc: "Lưu trữ chứng nhận hoàn thành khóa học công nghệ, tin học văn phòng hoặc lập trình.",
+          media: "",
+          mediaType: ""
+        }
+      ],
+      ethics: [
+        {
+          tag: "Thiện nguyện",
+          date: "2025 – 2026",
+          title: "[Hoạt động Tình nguyện & Công tác xã hội]",
+          role: "Vai trò: [Tình nguyện viên / Ban tổ chức]",
+          task: "Địa điểm & Ý nghĩa: [Cập nhật thông tin thực tế]",
+          desc: "Khung lưu trữ ảnh hoạt động thiện nguyện, hỗ trợ cộng đồng và sẻ chia trách nhiệm xã hội.",
+          media: "",
+          mediaType: ""
+        },
+        {
+          tag: "Giấy xác nhận",
+          date: "2025 – 2026",
+          title: "[Giấy xác nhận Đạo đức & Hoạt động Cộng đồng]",
+          role: "Đơn vị xác nhận: [Đoàn trường / Tổ chức xã hội]",
+          task: "Nội dung ghi nhận: [Cập nhật chi tiết]",
+          desc: "Tải ảnh chụp giấy xác nhận hoặc thư cảm ơn tham gia công tác xã hội tại đây.",
+          media: "",
+          mediaType: ""
+        }
+      ]
+    };
+
+    let appData = loadData();
+    let currentActivityFilter = 'all';
+    let pendingUploadCallback = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultData), ...parsed };
+      } catch (e) {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveData(silent = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        if (!silent) showToast("Đã lưu thay đổi vào trình duyệt");
+      } catch (err) {
+        showToast("Dung lượng ảnh/video quá lớn cho bộ nhớ tạm. Hãy dùng ảnh nhẹ hơn hoặc Xuất JSON.");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    /* ======================================================================
+       RENDER FUNCTIONS
+       ====================================================================== */
+    function restoreStaticTexts() {
+      document.querySelectorAll('[data-editable][data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (appData.texts && appData.texts[key]) {
+          el.innerHTML = appData.texts[key];
+        }
+      });
+    }
+
+    function renderHeroImages() {
+      document.querySelectorAll('[data-hero-slot]').forEach(slot => {
+        const idx = Number(slot.getAttribute('data-hero-slot'));
+        const src = appData.heroImages[idx];
+        const existingMedia = slot.querySelector('img, .collage-placeholder');
+        if (existingMedia) existingMedia.remove();
+
+        if (src) {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `Ảnh chân dung Hà Trí Dũng ${idx + 1}`;
+          img.onclick = () => openLightbox(src, 'image');
+          slot.prepend(img);
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'collage-placeholder';
+          ph.innerHTML = `<span>Khung ảnh 0${idx + 1}<br/>(Bật Chỉnh sửa để tải ảnh)</span>`;
+          slot.prepend(ph);
+        }
+      });
+    }
+
+    function renderGrades() {
+      const tbody = document.getElementById('gradesTableBody');
+      tbody.innerHTML = appData.grades.map((row, idx) => `
+        <tr>
+          <td data-editable onblur="updateGrade(${idx}, 'subject', this.innerText)">${escapeHtml(row.subject)}</td>
+          <td><span class="score-pill" data-editable onblur="updateGrade(${idx}, 'hk1', this.innerText)">${escapeHtml(row.hk1)}</span></td>
+          <td><span class="score-pill" data-editable onblur="updateGrade(${idx}, 'hk2', this.innerText)">${escapeHtml(row.hk2)}</span></td>
+          <td style="color: var(--text-secondary);" data-editable onblur="updateGrade(${idx}, 'note', this.innerText)">${escapeHtml(row.note)}</td>
+          <td class="edit-only">
+            <button class="btn-mini" type="button" onclick="deleteGradeRow(${idx})">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+      syncContentEditableState();
+    }
+
+    function renderAwards() {
+      const container = document.getElementById('awardsContainer');
+      container.innerHTML = appData.awards.map((item, idx) => `
+        <div class="award-card">
+          <div class="media-thumb-box" onclick="${item.media ? `openLightbox('${item.media}', 'image')` : `uploadAwardImage(${idx})`}" title="Nhấn để xem hoặc tải ảnh giấy khen">
+            ${item.media
+              ? `<img src="${item.media}" alt="${escapeHtml(item.title)}" />`
+              : `<span class="media-thumb-placeholder">+ Ảnh<br/>Giấy khen</span>`
+            }
+            <button class="btn-mini edit-only" style="position:absolute; bottom:4px; left:50%; transform:translateX(-50%); font-size:0.65rem; padding:2px 7px;" type="button" onclick="event.stopPropagation(); uploadAwardImage(${idx})">Đổi ảnh</button>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+              <h4 style="font-family: var(--font-serif); font-size:1.25rem; margin-bottom:4px;" data-editable onblur="updateAward(${idx}, 'title', this.innerText)">${escapeHtml(item.title)}</h4>
+              <button class="btn-mini edit-only" type="button" onclick="deleteAward(${idx})">Xóa</button>
+            </div>
+            <div style="font-size:0.78rem; color: var(--accent-red-hover); margin-bottom:6px;" data-editable onblur="updateAward(${idx}, 'meta', this.innerText)">${escapeHtml(item.meta)}</div>
+            <p style="font-size:0.86rem; color: var(--text-secondary);" data-editable onblur="updateAward(${idx}, 'desc', this.innerText)">${escapeHtml(item.desc)}</p>
+          </div>
+        </div>
+      `).join('');
+      syncContentEditableState();
+    }
+
+    function renderShowcaseList(sectionKey, containerId, filterValue = 'all') {
+      const container = document.getElementById(containerId);
+      const list = appData[sectionKey];
+
+      const filtered = list
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => filterValue === 'all' || item.tag === filterValue);
+
+      container.innerHTML = filtered.map(({ item, idx }) => {
+        let mediaHtml = `
+          <div class="media-slot-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span>Khung minh họa ảnh / video<br/>(Bật Chỉnh sửa để tải lên)</span>
+          </div>
+        `;
+        if (item.media) {
+          if (item.mediaType === 'video') {
+            mediaHtml = `<video src="${item.media}" controls preload="metadata"></video>`;
+          } else {
+            mediaHtml = `<img src="${item.media}" alt="${escapeHtml(item.title)}" style="cursor:pointer;" onclick="openLightbox('${item.media}', 'image')" />`;
+          }
+        }
+
+        return `
+          <article class="showcase-card">
+            <div class="media-slot">
+              ${mediaHtml}
+              <div class="media-slot-actions">
+                ${item.media ? `<button class="btn-mini" type="button" onclick="openLightbox('${item.media}', '${item.mediaType || 'image'}')">Phóng to</button>` : ''}
+                <button class="btn-mini edit-only" type="button" onclick="uploadShowcaseMedia('${sectionKey}', ${idx})">Tải ảnh/video</button>
+              </div>
+            </div>
+            <div class="showcase-body">
+              <div class="tag-row">
+                <span class="category-tag" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'tag', this.innerText)">${escapeHtml(item.tag)}</span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <span class="date-tag" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'date', this.innerText)">${escapeHtml(item.date)}</span>
+                  <button class="btn-mini edit-only" type="button" onclick="deleteShowcaseItem('${sectionKey}', ${idx})">Xóa</button>
+                </div>
+              </div>
+              <h3 class="showcase-title" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'title', this.innerText)">${escapeHtml(item.title)}</h3>
+              <div class="showcase-meta"><strong>Vai trò:</strong> <span data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'role', this.innerText)">${escapeHtml(item.role)}</span></div>
+              <div class="showcase-meta"><strong>Nhiệm vụ:</strong> <span data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'task', this.innerText)">${escapeHtml(item.task)}</span></div>
+              <p class="showcase-desc" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'desc', this.innerText)">${escapeHtml(item.desc)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+      syncContentEditableState();
+    }
+
+    function renderAll() {
+      restoreStaticTexts();
+      renderHeroImages();
+      renderGrades();
+      renderAwards();
+      renderShowcaseList('projects', 'projectsContainer');
+      renderShowcaseList('activities', 'activitiesContainer', currentActivityFilter);
+      renderShowcaseList('skills', 'skillsContainer');
+      renderShowcaseList('ethics', 'ethicsContainer');
+    }
+
+    /* ======================================================================
+       EDIT & UPLOAD HANDLERS
+       ====================================================================== */
+    function syncContentEditableState() {
+      const isEditing = document.body.classList.contains('edit-mode');
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+      });
+    }
+
+    // Lưu các khối văn bản tĩnh ở Home
+    document.addEventListener('blur', (e) => {
+      const el = e.target;
+      if (el.matches('[data-editable][data-key]')) {
+        const key = el.getAttribute('data-key');
+        appData.texts[key] = el.innerHTML;
+        saveData(true);
+      }
+    }, true);
+
+    function triggerFileUpload(accept, callback) {
+      const input = document.getElementById('globalFileInput');
+      input.accept = accept;
+      input.value = '';
+      pendingUploadCallback = callback;
+      input.click();
+    }
+
+    document.getElementById('globalFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !pendingUploadCallback) return;
+
+      const isVideo = file.type.startsWith('video/');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pendingUploadCallback(ev.target.result, isVideo ? 'video' : 'image');
+        pendingUploadCallback = null;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function uploadHeroImage(index) {
+      triggerFileUpload('image/*', (dataUrl) => {
+        appData.heroImages[index] = dataUrl;
+        saveData();
+        renderHeroImages();
+      });
+    }
+
+    function uploadAwardImage(index) {
+      triggerFileUpload('image/*', (dataUrl) => {
+        appData.awards[index].media = dataUrl;
+        saveData();
+        renderAwards();
+      });
+    }
+
+    function uploadShowcaseMedia(sectionKey, index) {
+      triggerFileUpload('image/*,video/*', (dataUrl, mediaType) => {
+        appData[sectionKey][index].media = dataUrl;
+        appData[sectionKey][index].mediaType = mediaType;
+        saveData();
+        renderAll();
+      });
+    }
+
+    // CRUD Operations
+    function updateGrade(idx, field, val) {
+      appData.grades[idx][field] = val.trim();
+      saveData(true);
+    }
+
+    function addGradeRow() {
+      appData.grades.push({ subject: "[Môn học mới]", hk1: "0.0", hk2: "0.0", note: "—" });
+      saveData();
+      renderGrades();
+    }
+
+    function deleteGradeRow(idx) {
+      appData.grades.splice(idx, 1);
+      saveData();
+      renderGrades();
+    }
+
+    function updateAward(idx, field, val) {
+      appData.awards[idx][field] = val.trim();
+      saveData(true);
+    }
+
+    function addAwardItem() {
+      appData.awards.push({
+        title: "[Tên giải thưởng / Giấy khen mới]",
+        meta: "2026",
+        desc: "Mô tả ngắn về thành tích đạt được.",
+        media: ""
+      });
+      saveData();
+      renderAwards();
+    }
+
+    function deleteAward(idx) {
+      appData.awards.splice(idx, 1);
+      saveData();
+      renderAwards();
+    }
+
+    function updateShowcaseField(sectionKey, idx, field, val) {
+      appData[sectionKey][idx][field] = val.trim();
+      saveData(true);
+    }
+
+    function addShowcaseItem(sectionKey) {
+      const defaults = {
+        projects: { tag: "Dự án mới", date: "2026", title: "[Tên dự án học tập]", role: "[Vai trò]", task: "[Nhiệm vụ]", desc: "Mô tả sản phẩm và quá trình thực hiện.", media: "", mediaType: "" },
+        activities: { tag: "Câu lạc bộ", date: "2026", title: "[Tên hoạt động ngoại khóa]", role: "[Vai trò]", task: "[Kỹ năng rèn luyện]", desc: "Mô tả trải nghiệm và minh chứng tham gia.", media: "", mediaType: "" },
+        skills: { tag: "Ngoại ngữ", date: "2026", title: "[Tên chứng chỉ / Năng lực]", role: "[Điểm số / Mức độ]", task: "[Đơn vị cấp]", desc: "Mô tả chứng chỉ ngoại ngữ hoặc tin học.", media: "", mediaType: "" },
+        ethics: { tag: "Thiện nguyện", date: "2026", title: "[Hoạt động cộng đồng mới]", role: "[Vai trò]", task: "[Ý nghĩa / Giấy xác nhận]", desc: "Mô tả hoạt động thiện nguyện hoặc công tác xã hội.", media: "", mediaType: "" }
+      };
+      appData[sectionKey].push(defaults[sectionKey]);
+      saveData();
+      renderAll();
+    }
+
+    function deleteShowcaseItem(sectionKey, idx) {
+      appData[sectionKey].splice(idx, 1);
+      saveData();
+      renderAll();
+    }
+
+    function exportPortfolioData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bravy-portfolio-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Đã tải xuống file sao lưu JSON");
+    }
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          appData = JSON.parse(ev.target.result);
+          saveData();
+          renderAll();
+          showToast("Đã khôi phục dữ liệu từ JSON");
+        } catch {
+          showToast("File JSON không hợp lệ");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function resetPortfolioData() {
+      if (!confirm("Khôi phục toàn bộ nội dung và ảnh về trạng thái mặc định ban đầu?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    /* ======================================================================
+       UI INTERACTIONS (Edit Toggle, Filter, Lightbox, Navbar, Scroll Reveal)
+       ====================================================================== */
+    document.getElementById('editModeBtn').addEventListener('click', function () {
+      const active = document.body.classList.toggle('edit-mode');
+      this.classList.toggle('active', active);
+      document.getElementById('editModeBtnText').textContent = active ? 'Xong' : 'Chỉnh sửa';
+      syncContentEditableState();
+      showToast(active ? "Đã bật chế độ Chỉnh sửa — Nhấn vào chữ hoặc ảnh để cập nhật" : "Đã thoát chế độ Chỉnh sửa");
+    });
+
+    document.getElementById('activityFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('#activityFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentActivityFilter = btn.getAttribute('data-filter');
+      renderShowcaseList('activities', 'activitiesContainer', currentActivityFilter);
+    });
+
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    function openLightbox(src, type = 'image') {
+      const box = document.getElementById('lightbox');
+      const content = document.getElementById('lightboxContent');
+      content.innerHTML = type === 'video'
+        ? `<video src="${src}" controls autoplay></video>`
+        : `<img src="${src}" alt="Xem minh chứng" />`;
+      box.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightboxContent').innerHTML = '';
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast(`Đã sao chép: ${text}`));
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMessage').value.trim();
+      const subject = encodeURIComponent(`[Portfolio Bravy] Lời nhắn từ ${name}`);
+      const body = encodeURIComponent(`Người gửi: ${name}\nEmail: ${email}\n\nNội dung:\n${msg}`);
+      window.location.href = `mailto:hatridung.bb@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Scroll Reveal & Active Nav Link Highlight
+    function initObservers() {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        sections.forEach(sec => {
+          if (window.scrollY >= sec.offsetTop - 140) {
+            current = sec.getAttribute('id') === 'home-details' ? 'home' : sec.getAttribute('id');
+          }
+        });
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+        });
+      }, { passive: true });
+    }
+
+    // Khởi tạo ứng dụng
+    renderAll();
+    initObservers();
+  </script>
+</body>
+</html>
