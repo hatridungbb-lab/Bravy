@@ -13,7 +13,7 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN SYSTEM & CSS VARIABLES (Lấy cảm hứng trực tiếp từ ảnh mẫu)
+       1. DESIGN SYSTEM & CSS VARIABLES
        ========================================================================== */
     :root {
       --bg-primary: #0e0e0e;
@@ -41,7 +41,6 @@
       --container-max: 1240px;
     }
 
-    /* Reset & Base */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -65,7 +64,6 @@
       position: relative;
     }
 
-    /* Subtle Film Grain Overlay như phong cách tạp chí ảnh */
     body::before {
       content: "";
       position: fixed;
@@ -256,7 +254,6 @@
       transition: 0.3s;
     }
 
-    /* Edit Toolbar (Hiển thị khi bật Edit Mode) */
     .edit-toolbar {
       display: none;
       position: fixed;
@@ -309,7 +306,6 @@
       color: #fff;
     }
 
-    /* Editable indicators */
     body.edit-mode [data-editable] {
       outline: 1px dashed rgba(245, 242, 233, 0.35);
       outline-offset: 4px;
@@ -331,12 +327,8 @@
       display: inline-flex !important;
     }
 
-    body.edit-mode .edit-only-block {
-      display: block !important;
-    }
-
     /* ==========================================================================
-       3. HERO SECTION (Thiết kế chuẩn theo ảnh mẫu input_file_0.png)
+       3. HERO SECTION
        ========================================================================== */
     .hero {
       padding: 120px 0 80px;
@@ -390,7 +382,6 @@
       50% { transform: rotate(8deg) translateY(-6px); }
     }
 
-    /* "THE Portfolio" Lockup giống ảnh mẫu */
     .hero-portfolio-lockup {
       display: flex;
       align-items: baseline;
@@ -501,7 +492,6 @@
       background: rgba(245, 242, 233, 0.06);
     }
 
-    /* Hero Collage bên phải (3 khung ảnh xếp lớp hơi nghiêng như ảnh mẫu) */
     .hero-right {
       display: flex;
       flex-direction: column;
@@ -669,7 +659,7 @@
     }
 
     /* ==========================================================================
-       5. HOME CONTENT (Giới thiệu, Châm ngôn, Phản tư, Thông điệp, Mục tiêu)
+       5. HOME CONTENT
        ========================================================================== */
     .home-narrative {
       padding-top: 72px;
@@ -798,13 +788,14 @@
     }
 
     /* ==========================================================================
-       6. SECTION 2: HỌC TẬP & CHUYÊN MÔN
+       6. SECTION 2: HỌC TẬP & CHUYÊN MÔN (Cập nhật Bảng điểm Lớp 9 + Khung ảnh + Giấy khen)
        ========================================================================== */
-    .academics-layout {
+    .transcript-evidence-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 28px;
-      align-items: start;
+      align-items: stretch;
+      margin-bottom: 56px;
     }
 
     .table-wrapper {
@@ -817,13 +808,13 @@
     .grade-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
-      min-width: 520px;
+      font-size: 0.92rem;
+      min-width: 440px;
     }
 
     .grade-table th,
     .grade-table td {
-      padding: 14px 16px;
+      padding: 13px 18px;
       text-align: left;
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -846,11 +837,13 @@
 
     .score-pill {
       display: inline-block;
-      padding: 2px 10px;
+      padding: 2px 12px;
       border-radius: 999px;
       background: rgba(245, 242, 233, 0.07);
       font-weight: 500;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      min-width: 56px;
+      text-align: center;
     }
 
     .table-actions-bar {
@@ -864,54 +857,172 @@
       gap: 10px;
     }
 
-    .awards-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .award-card {
+    .transcript-proof-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 20px;
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 16px;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .media-thumb-box {
-      width: 92px;
-      height: 92px;
+    .transcript-proof-card .media-slot {
+      flex: 1;
+      min-height: 290px;
+      aspect-ratio: auto;
       border-radius: var(--radius-sm);
       border: 1px dashed var(--border-strong);
-      background: var(--bg-secondary);
-      overflow: hidden;
-      position: relative;
+    }
+
+    /* Giấy khen & Giải thưởng */
+    .awards-section-header {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .awards-block-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .award-group-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .award-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .award-group-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .award-group-meta {
+      font-size: 0.82rem;
+      color: var(--accent-red-hover);
+      font-weight: 500;
+    }
+
+    .award-group-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* 4 khung ảnh liền kề nhau */
+    .frames-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* 2 khung ảnh liền kề nhau */
+    .frames-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* 2 thẻ 1-khung xếp cạnh nhau */
+    .awards-single-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .photo-frame-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-frame-card .media-slot {
+      aspect-ratio: 4 / 3;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .photo-frame-caption {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
       text-align: center;
-      cursor: pointer;
-    }
-
-    .media-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .media-thumb-placeholder {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      padding: 6px;
-      line-height: 1.3;
+      font-weight: 500;
     }
 
     /* ==========================================================================
-       7. MEDIA & PROJECT CARDS (Sections 3, 4, 5, 6)
+       7. DỰ ÁN & MEDIA CARDS (Sections 3, 4, 5, 6)
        ========================================================================== */
+    .featured-project-card {
+      background: linear-gradient(155deg, #1b1515 0%, #161616 100%);
+      border: 1px solid rgba(149, 21, 22, 0.42);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      margin-bottom: 36px;
+    }
+
+    .featured-project-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .subsection-divider-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .subsection-divider-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .project-dual-media {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .project-dual-media .media-slot {
+      aspect-ratio: 4 / 3;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
     .cards-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -964,26 +1075,26 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 16px;
       color: var(--text-muted);
-      gap: 10px;
+      gap: 8px;
     }
 
     .media-slot-empty svg {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       opacity: 0.6;
     }
 
     .media-slot-empty span {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       line-height: 1.4;
     }
 
     .media-slot-actions {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       display: flex;
       gap: 6px;
       z-index: 4;
@@ -1060,7 +1171,6 @@
       padding-top: 6px;
     }
 
-    /* Filter Tabs for Ngoại khóa */
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -1315,7 +1425,9 @@
       .hero-grid,
       .bio-grid,
       .reflection-vision-grid,
-      .academics-layout,
+      .transcript-evidence-grid,
+      .featured-project-grid,
+      .awards-single-row,
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -1334,7 +1446,8 @@
         height: 58px;
       }
 
-      .cards-grid-3 {
+      .cards-grid-3,
+      .frames-grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1357,17 +1470,11 @@
       }
 
       .cards-grid-3,
-      .cards-grid-2 {
+      .cards-grid-2,
+      .frames-grid-4,
+      .frames-grid-2,
+      .project-dual-media {
         grid-template-columns: 1fr;
-      }
-
-      .award-card {
-        grid-template-columns: 1fr;
-      }
-
-      .media-thumb-box {
-        width: 100%;
-        height: 150px;
       }
     }
   </style>
@@ -1420,17 +1527,15 @@
   </div>
 
   <!-- ======================================================================
-       1. HOME — HERO & IDENTITY (Đúng bố cục & màu sắc ảnh mẫu)
+       1. HOME — HERO & IDENTITY
        ====================================================================== -->
   <main>
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-grid">
-          <!-- Bên trái: Typographic lockup HÀ TRÍ DŨNG + THE Portfolio -->
           <div class="hero-left">
             <div class="hero-name-wrap">
               <h1 class="hero-name">HÀ TRÍ<br />DŨNG</h1>
-              <!-- Ngôi sao editorial vẽ tay giống ảnh mẫu -->
               <svg class="hero-star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round">
                 <path d="M50 8 L46 90" />
                 <path d="M12 28 L88 68" />
@@ -1456,7 +1561,6 @@
             </div>
           </div>
 
-          <!-- Bên phải: 3 khung ảnh Collage xếp nghiêng + Tagline -->
           <div class="hero-right">
             <div class="collage-stage">
               <div class="collage-card collage-card-1" data-hero-slot="0">
@@ -1498,7 +1602,6 @@
           <p class="section-subtitle">Hành trình khám phá bản thân, tích lũy tri thức và kiến tạo giá trị bền vững.</p>
         </div>
 
-        <!-- Hàng 1: Giới thiệu bản thân + Châm ngôn sống -->
         <div class="bio-grid">
           <article class="card bio-card reveal">
             <h3>HÀ TRÍ DŨNG</h3>
@@ -1529,7 +1632,6 @@
           </article>
         </div>
 
-        <!-- Hàng 2: Nhìn lại để tiến xa hơn + Thông điệp & Mục tiêu -->
         <div class="reflection-vision-grid">
           <article class="card reflection-card reveal">
             <div class="section-eyebrow">Tự phản tư</div>
@@ -1573,23 +1675,22 @@
             <div class="section-eyebrow">02 / Học tập & Chuyên môn</div>
             <h2 class="section-title">Bảng điểm & Thành tích</h2>
           </div>
-          <p class="section-subtitle">Tổng hợp kết quả học tập các bộ môn, danh hiệu học sinh giỏi, giấy khen và giải thưởng chuyên môn.</p>
+          <p class="section-subtitle">Bảng điểm trung bình cả năm các môn Lớp 9, ảnh minh chứng học bạ cùng hệ thống giấy khen và giải thưởng đã đạt được.</p>
         </div>
 
-        <div class="academics-layout">
-          <!-- Bảng điểm các môn học -->
-          <div class="table-wrapper reveal">
+        <!-- Phần 1: Bảng điểm trung bình cả năm Lớp 9 + Khung ảnh minh chứng -->
+        <div class="transcript-evidence-grid reveal">
+          <div class="table-wrapper">
             <div class="table-actions-bar">
-              <strong style="font-size: 0.92rem;" data-editable data-key="transcriptTitle">Bảng điểm lớp 10A10 (Mẫu cập nhật)</strong>
+              <strong style="font-size: 0.94rem;" data-editable data-key="transcriptTitle">Bảng điểm trung bình cả năm — Lớp 9</strong>
               <button class="btn-mini edit-only" type="button" onclick="addGradeRow()">+ Thêm môn học</button>
             </div>
             <table class="grade-table">
               <thead>
                 <tr>
                   <th>Môn học</th>
-                  <th>Học kỳ I</th>
-                  <th>Học kỳ II</th>
-                  <th>Cả năm / Ghi chú</th>
+                  <th>Điểm TB cả năm (Lớp 9)</th>
+                  <th>Ghi chú</th>
                   <th class="edit-only">Xóa</th>
                 </tr>
               </thead>
@@ -1597,32 +1698,43 @@
             </table>
           </div>
 
-          <!-- Khung Giấy khen, Giải thưởng bộ môn, Học sinh giỏi -->
-          <div class="reveal">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-              <h3 style="font-family: var(--font-serif); font-size: 1.45rem;">Giấy khen & Giải thưởng</h3>
-              <button class="btn-mini edit-only" type="button" onclick="addAwardItem()">+ Thêm giải thưởng</button>
-            </div>
-            <div class="awards-stack" id="awardsContainer"></div>
-          </div>
+          <div class="transcript-proof-card" id="transcriptProofCard"></div>
         </div>
+
+        <!-- Phần 2: Kéo xuống — Giấy khen & Giải thưởng -->
+        <div class="awards-section-header reveal">
+          <div>
+            <div class="section-eyebrow">Thành tích nổi bật</div>
+            <h3 style="font-family: var(--font-serif); font-size: 2rem; font-weight: 600;">Giấy khen &amp; Giải thưởng</h3>
+          </div>
+          <p class="section-subtitle" style="font-size: 0.88rem;">Bật chế độ <strong>Chỉnh sửa</strong> trên thanh menu để tải trực tiếp ảnh giấy khen vào từng khung.</p>
+        </div>
+
+        <div class="awards-block-stack reveal" id="awardsSectionsContainer"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         3. DỰ ÁN HỌC TẬP
+         3. DỰ ÁN HỌC TẬP (SẢN PHẨM & THỰC NGHIỆM)
          ====================================================================== -->
     <section id="projects">
       <div class="container">
         <div class="section-header reveal">
           <div>
             <div class="section-eyebrow">03 / Dự án học tập</div>
-            <h2 class="section-title">Sản phẩm & Thực nghiệm</h2>
+            <h2 class="section-title">Sản phẩm &amp; Thực nghiệm</h2>
           </div>
-          <p class="section-subtitle">Các dự án cá nhân và làm việc nhóm đã tham gia, kèm vai trò, nhiệm vụ và hình ảnh/video minh họa sản phẩm.</p>
+          <p class="section-subtitle">Không gian trưng bày sản phẩm cuộc thi Ý tưởng khởi nghiệp và các dự án học tập cá nhân / nhóm.</p>
         </div>
 
-        <div class="cards-grid-3 reveal" id="projectsContainer"></div>
+        <!-- Phần riêng: Sản phẩm Ý tưởng khởi nghiệp (2 khung ảnh) -->
+        <div class="reveal" id="featuredStartupContainer"></div>
+
+        <!-- Phần dự án thêm vào sau -->
+        <div class="reveal">
+          <h3 class="subsection-divider-title">Các dự án học tập khác</h3>
+          <div class="cards-grid-2" id="projectsContainer"></div>
+        </div>
 
         <div class="add-item-bar">
           <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('projects')">+ Thêm khung Dự án học tập</button>
@@ -1637,8 +1749,8 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">04 / Hoạt động ngoại khóa & Kỹ năng xã hội</div>
-            <h2 class="section-title">Trải nghiệm & Kết nối</h2>
+            <div class="section-eyebrow">04 / Hoạt động ngoại khóa &amp; Kỹ năng xã hội</div>
+            <h2 class="section-title">Trải nghiệm &amp; Kết nối</h2>
           </div>
           <p class="section-subtitle">Câu lạc bộ, hoạt động Đoàn - Hội, văn nghệ, thể thao và các minh chứng tham gia thực tế.</p>
         </div>
@@ -1666,8 +1778,8 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">05 / Ngoại ngữ & Tin học</div>
-            <h2 class="section-title">Chứng chỉ & Năng lực số</h2>
+            <div class="section-eyebrow">05 / Ngoại ngữ &amp; Tin học</div>
+            <h2 class="section-title">Chứng chỉ &amp; Năng lực số</h2>
           </div>
           <p class="section-subtitle">Kết quả đánh giá năng lực ngoại ngữ, tin học và chứng chỉ công nghệ đã tích lũy.</p>
         </div>
@@ -1687,7 +1799,7 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">06 / Đạo đức chính trị & Thiện nguyện</div>
+            <div class="section-eyebrow">06 / Đạo đức chính trị &amp; Thiện nguyện</div>
             <h2 class="section-title">Trách nhiệm cộng đồng</h2>
           </div>
           <p class="section-subtitle">Hoạt động cộng đồng, công tác xã hội, tình nguyện và giấy xác nhận tham gia.</p>
@@ -1785,68 +1897,108 @@
   <div class="toast" id="toast"></div>
 
   <!-- ======================================================================
-       JAVASCRIPT — DỮ LIỆU MẪU, RENDER & TRÌNH CHỈNH SỬA TRỰC QUAN
+       JAVASCRIPT — DỮ LIỆU, RENDER & TRÌNH CHỈNH SỬA TRỰC QUAN
        ====================================================================== -->
   <script>
-    const STORAGE_KEY = 'bravy_portfolio_v1';
+    const STORAGE_KEY = 'bravy_portfolio_v2';
 
-    // Dữ liệu mặc định (Không bịa đặt thành tích cá nhân, để sẵn khung mẫu thực tế dễ cập nhật)
     const defaultData = {
       texts: {},
       heroImages: ["", "", ""],
+      // Bảng điểm TB cả năm Lớp 9 đúng 8 môn yêu cầu
       grades: [
-        { subject: "Toán học", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "Môn trọng tâm" },
-        { subject: "Ngữ văn", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
-        { subject: "Tiếng Anh", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
-        { subject: "Tin học", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "Định hướng công nghệ" },
-        { subject: "Vật lý", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
-        { subject: "Hóa học", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" },
-        { subject: "Lịch sử & Địa lý", hk1: "[Cập nhật]", hk2: "[Cập nhật]", note: "—" }
+        { subject: "Toán", avg9: "[Cập nhật]", note: "—" },
+        { subject: "Ngữ Văn", avg9: "[Cập nhật]", note: "—" },
+        { subject: "Ngoại Ngữ", avg9: "[Cập nhật]", note: "—" },
+        { subject: "GDCD", avg9: "[Cập nhật]", note: "—" },
+        { subject: "Công nghệ", avg9: "[Cập nhật]", note: "—" },
+        { subject: "Tin Học", avg9: "[Cập nhật]", note: "—" },
+        { subject: "KHTN", avg9: "[Cập nhật]", note: "—" },
+        { subject: "LS-ĐL", avg9: "[Cập nhật]", note: "—" }
       ],
-      awards: [
-        {
-          title: "[Danh hiệu Học sinh giỏi / Học tập]",
-          meta: "Năm học 2025 – 2026 • Lớp 10A10",
-          desc: "Khung lưu trữ giấy khen danh hiệu học sinh giỏi. Bật chế độ Chỉnh sửa để tải ảnh giấy khen và điền thông tin thực tế.",
-          media: ""
+      // Khung ghép ảnh minh chứng bảng điểm Lớp 9
+      transcriptProof: {
+        title: "Ảnh minh chứng Bảng điểm Lớp 9",
+        caption: "Ghép ảnh chụp bảng điểm / học bạ tổng kết năm học Lớp 9 tại đây.",
+        media: ""
+      },
+      // Hệ thống Giấy khen & Giải thưởng theo đúng số lượng khung ảnh
+      awardGroups: {
+        excellent4Years: {
+          title: "Danh hiệu Học sinh Xuất sắc — 4 năm cấp THCS",
+          meta: "4 năm học liên tiếp (Lớp 6, Lớp 7, Lớp 8, Lớp 9)",
+          desc: "Bộ sưu tập 4 giấy khen danh hiệu Học sinh Xuất sắc trong suốt 4 năm học cấp 2.",
+          frames: [
+            { label: "Lớp 6 — Học sinh Xuất sắc", media: "" },
+            { label: "Lớp 7 — Học sinh Xuất sắc", media: "" },
+            { label: "Lớp 8 — Học sinh Xuất sắc", media: "" },
+            { label: "Lớp 9 — Học sinh Xuất sắc", media: "" }
+          ]
         },
-        {
-          title: "[Giải thưởng bộ môn / Kỳ thi học thuật]",
-          meta: "Cấp Trường / Cụm / Thành phố",
-          desc: "Khung lưu trữ bằng khen, giấy chứng nhận giải thưởng các môn học chuyên môn.",
-          media: ""
+        startupContest: {
+          title: "Cuộc thi Ý tưởng Khởi nghiệp — Giải Ba cấp Trường",
+          meta: "Giải Ba cấp Trường (Gần đây)",
+          desc: "Hình ảnh giấy khen và khoảnh khắc tham gia Cuộc thi Ý tưởng Khởi nghiệp cấp Trường.",
+          frames: [
+            { label: "Ảnh 01 — Giấy khen Giải Ba", media: "" },
+            { label: "Ảnh 02 — Khoảnh khắc dự thi / Trao giải", media: "" }
+          ]
+        },
+        englishSpeaking: {
+          title: "Cuộc thi Hùng biện Tiếng Anh cấp Trường",
+          meta: "Giải Khuyến khích cấp Trường",
+          desc: "Giấy khen đạt giải Khuyến khích trong Cuộc thi Hùng biện Tiếng Anh cấp Trường.",
+          frames: [
+            { label: "Giấy khen Hùng biện Tiếng Anh", media: "" }
+          ]
+        },
+        englishCenter: {
+          title: "Khóa học Tiếng Anh tại Trung tâm",
+          meta: "Giấy khen đạt thành tích cao",
+          desc: "Giấy khen ghi nhận thành tích học tập xuất sắc trong khóa học Tiếng Anh tại trung tâm.",
+          frames: [
+            { label: "Giấy khen Thành tích cao Tiếng Anh", media: "" }
+          ]
         }
-      ],
+      },
+      // Phần riêng cho Sản phẩm Ý tưởng khởi nghiệp (2 khung ảnh)
+      featuredStartup: {
+        tag: "Sản phẩm nổi bật • Giải Ba cấp Trường",
+        date: "2026",
+        title: "Sản phẩm Cuộc thi Ý tưởng Khởi nghiệp",
+        role: "[Vai trò của bạn trong nhóm / dự án]",
+        task: "[Mô tả ý tưởng cốt lõi, giải pháp và điểm sáng tạo của sản phẩm]",
+        desc: "Không gian trưng bày riêng cho sản phẩm dự thi Ý tưởng khởi nghiệp đã đạt Giải Ba cấp Trường. Bạn có thể tải lên 2 ảnh/video sản phẩm hoặc slide giới thiệu.",
+        mediaSlots: [
+          { label: "Ảnh sản phẩm 01", media: "", mediaType: "" },
+          { label: "Ảnh sản phẩm 02", media: "", mediaType: "" }
+        ]
+      },
+      // Để sẵn 2 khung dự án (mỗi dự án có sẵn 2 khung ảnh chờ thêm sau)
       projects: [
         {
-          tag: "Dự án mẫu #01",
+          tag: "Dự án chờ cập nhật #01",
           date: "2026",
-          title: "[Tên dự án học tập 01]",
-          role: "[Vai trò của bạn: Trưởng nhóm / Thiết kế / Lập trình...]",
-          task: "[Mô tả nhiệm vụ chính bạn đã đảm nhận trong dự án]",
-          desc: "Bấm vào 'Chỉnh sửa' trên thanh menu để tải lên ảnh hoặc video minh họa sản phẩm dự án và điền nội dung chi tiết.",
-          media: "",
-          mediaType: ""
+          title: "[Tên dự án học tập 01 — Thêm sau]",
+          role: "[Vai trò của bạn]",
+          task: "[Nhiệm vụ chính & kết quả dự án]",
+          desc: "Khung dự án chuẩn bị sẵn với 2 ô ảnh/video minh họa để bạn bổ sung sản phẩm học tập tiếp theo.",
+          mediaSlots: [
+            { label: "Khung ảnh 01", media: "", mediaType: "" },
+            { label: "Khung ảnh 02", media: "", mediaType: "" }
+          ]
         },
         {
-          tag: "Dự án mẫu #02",
+          tag: "Dự án chờ cập nhật #02",
           date: "2026",
-          title: "[Tên dự án học tập 02]",
+          title: "[Tên dự án học tập 02 — Thêm sau]",
           role: "[Vai trò của bạn]",
-          task: "[Nhiệm vụ cụ thể & kết quả sản phẩm]",
-          desc: "Hỗ trợ tải lên cả hình ảnh (.jpg, .png, .webp) và video demo (.mp4, .webm) trực tiếp từ máy tính.",
-          media: "",
-          mediaType: ""
-        },
-        {
-          tag: "Dự án mẫu #03",
-          date: "2026",
-          title: "[Tên dự án học tập 03]",
-          role: "[Vai trò của bạn]",
-          task: "[Nhiệm vụ cụ thể & bài học rút ra]",
-          desc: "Bạn có thể thêm nhiều dự án hơn bằng nút '+ Thêm khung Dự án học tập' khi bật chế độ chỉnh sửa.",
-          media: "",
-          mediaType: ""
+          task: "[Nhiệm vụ chính & bài học rút ra]",
+          desc: "Bật chế độ Chỉnh sửa để tải ảnh hoặc video demo dự án và cập nhật thông tin chi tiết.",
+          mediaSlots: [
+            { label: "Khung ảnh 01", media: "", mediaType: "" },
+            { label: "Khung ảnh 02", media: "", mediaType: "" }
+          ]
         }
       ],
       activities: [
@@ -1897,7 +2049,7 @@
           date: "[Năm cấp]",
           title: "[Chứng chỉ / Đánh giá năng lực Ngoại ngữ]",
           role: "Mức độ / Điểm số: [Cập nhật kết quả]",
-          task: "Đơn vị cấp / Đánh giá: [IELTS / Cambridge / Trường...]",
+          task: "Đơn vị cấp / Đánh giá: [IELTS / Cambridge / Trung tâm...]",
           desc: "Tải ảnh chụp chứng chỉ hoặc bảng điểm đánh giá năng lực ngoại ngữ vào khung bên trên.",
           media: "",
           mediaType: ""
@@ -2007,39 +2159,210 @@
       const tbody = document.getElementById('gradesTableBody');
       tbody.innerHTML = appData.grades.map((row, idx) => `
         <tr>
-          <td data-editable onblur="updateGrade(${idx}, 'subject', this.innerText)">${escapeHtml(row.subject)}</td>
-          <td><span class="score-pill" data-editable onblur="updateGrade(${idx}, 'hk1', this.innerText)">${escapeHtml(row.hk1)}</span></td>
-          <td><span class="score-pill" data-editable onblur="updateGrade(${idx}, 'hk2', this.innerText)">${escapeHtml(row.hk2)}</span></td>
+          <td style="font-weight: 500;" data-editable onblur="updateGrade(${idx}, 'subject', this.innerText)">${escapeHtml(row.subject)}</td>
+          <td><span class="score-pill" data-editable onblur="updateGrade(${idx}, 'avg9', this.innerText)">${escapeHtml(row.avg9)}</span></td>
           <td style="color: var(--text-secondary);" data-editable onblur="updateGrade(${idx}, 'note', this.innerText)">${escapeHtml(row.note)}</td>
           <td class="edit-only">
             <button class="btn-mini" type="button" onclick="deleteGradeRow(${idx})">Xóa</button>
           </td>
         </tr>
       `).join('');
+
+      // Render khung ảnh minh chứng bảng điểm Lớp 9
+      const proof = appData.transcriptProof;
+      const proofCard = document.getElementById('transcriptProofCard');
+      proofCard.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <strong style="font-family: var(--font-serif); font-size: 1.25rem;" data-editable onblur="updateTranscriptProof('title', this.innerText)">${escapeHtml(proof.title)}</strong>
+          <button class="btn-mini edit-only" type="button" onclick="uploadTranscriptProof()">Tải ảnh bảng điểm</button>
+        </div>
+        <div class="media-slot" onclick="${proof.media ? `openLightbox('${proof.media}', 'image')` : ''}" style="${proof.media ? 'cursor:pointer;' : ''}">
+          ${proof.media
+            ? `<img src="${proof.media}" alt="Minh chứng bảng điểm lớp 9" />`
+            : `<div class="media-slot-empty">
+                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                   <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                 </svg>
+                 <span>Khung ghép ảnh minh chứng<br/>Bảng điểm / Học bạ Lớp 9</span>
+               </div>`
+          }
+          <div class="media-slot-actions">
+            ${proof.media ? `<button class="btn-mini" type="button" onclick="event.stopPropagation(); openLightbox('${proof.media}', 'image')">Phóng to</button>` : ''}
+          </div>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-secondary);" data-editable onblur="updateTranscriptProof('caption', this.innerText)">${escapeHtml(proof.caption)}</p>
+      `;
+
       syncContentEditableState();
     }
 
-    function renderAwards() {
-      const container = document.getElementById('awardsContainer');
-      container.innerHTML = appData.awards.map((item, idx) => `
-        <div class="award-card">
-          <div class="media-thumb-box" onclick="${item.media ? `openLightbox('${item.media}', 'image')` : `uploadAwardImage(${idx})`}" title="Nhấn để xem hoặc tải ảnh giấy khen">
-            ${item.media
-              ? `<img src="${item.media}" alt="${escapeHtml(item.title)}" />`
-              : `<span class="media-thumb-placeholder">+ Ảnh<br/>Giấy khen</span>`
-            }
-            <button class="btn-mini edit-only" style="position:absolute; bottom:4px; left:50%; transform:translateX(-50%); font-size:0.65rem; padding:2px 7px;" type="button" onclick="event.stopPropagation(); uploadAwardImage(${idx})">Đổi ảnh</button>
-          </div>
-          <div>
-            <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
-              <h4 style="font-family: var(--font-serif); font-size:1.25rem; margin-bottom:4px;" data-editable onblur="updateAward(${idx}, 'title', this.innerText)">${escapeHtml(item.title)}</h4>
-              <button class="btn-mini edit-only" type="button" onclick="deleteAward(${idx})">Xóa</button>
+    function renderPhotoFrames(frames, groupKey, gridClass) {
+      return `
+        <div class="${gridClass}">
+          ${frames.map((frame, fIdx) => `
+            <div class="photo-frame-card">
+              <div class="media-slot" onclick="${frame.media ? `openLightbox('${frame.media}', 'image')` : ''}" style="${frame.media ? 'cursor:pointer;' : ''}">
+                ${frame.media
+                  ? `<img src="${frame.media}" alt="${escapeHtml(frame.label)}" />`
+                  : `<div class="media-slot-empty">
+                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                         <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                       </svg>
+                       <span>Khung ảnh 0${fIdx + 1}<br/>(Chỉnh sửa để tải ảnh)</span>
+                     </div>`
+                }
+                <div class="media-slot-actions">
+                  ${frame.media ? `<button class="btn-mini" type="button" onclick="event.stopPropagation(); openLightbox('${frame.media}', 'image')">Phóng to</button>` : ''}
+                  <button class="btn-mini edit-only" type="button" onclick="event.stopPropagation(); uploadAwardGroupImage('${groupKey}', ${fIdx})">Tải ảnh</button>
+                </div>
+              </div>
+              <div class="photo-frame-caption" data-editable onblur="updateAwardFrameLabel('${groupKey}', ${fIdx}, this.innerText)">${escapeHtml(frame.label)}</div>
             </div>
-            <div style="font-size:0.78rem; color: var(--accent-red-hover); margin-bottom:6px;" data-editable onblur="updateAward(${idx}, 'meta', this.innerText)">${escapeHtml(item.meta)}</div>
-            <p style="font-size:0.86rem; color: var(--text-secondary);" data-editable onblur="updateAward(${idx}, 'desc', this.innerText)">${escapeHtml(item.desc)}</p>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAwards() {
+      const groups = appData.awardGroups;
+      const container = document.getElementById('awardsSectionsContainer');
+
+      container.innerHTML = `
+        <!-- 1. 4 khung ảnh liền kề nhau: Học sinh Xuất sắc 4 năm cấp 2 -->
+        <article class="award-group-card">
+          <div class="award-group-head">
+            <div>
+              <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('excellent4Years', 'title', this.innerText)">${escapeHtml(groups.excellent4Years.title)}</h4>
+              <div class="award-group-meta" data-editable onblur="updateAwardGroupText('excellent4Years', 'meta', this.innerText)">${escapeHtml(groups.excellent4Years.meta)}</div>
+              <p class="award-group-desc" data-editable onblur="updateAwardGroupText('excellent4Years', 'desc', this.innerText)">${escapeHtml(groups.excellent4Years.desc)}</p>
+            </div>
+          </div>
+          ${renderPhotoFrames(groups.excellent4Years.frames, 'excellent4Years', 'frames-grid-4')}
+        </article>
+
+        <!-- 2. 2 khung ảnh: Cuộc thi Ý tưởng khởi nghiệp Giải Ba cấp Trường -->
+        <article class="award-group-card">
+          <div class="award-group-head">
+            <div>
+              <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('startupContest', 'title', this.innerText)">${escapeHtml(groups.startupContest.title)}</h4>
+              <div class="award-group-meta" data-editable onblur="updateAwardGroupText('startupContest', 'meta', this.innerText)">${escapeHtml(groups.startupContest.meta)}</div>
+              <p class="award-group-desc" data-editable onblur="updateAwardGroupText('startupContest', 'desc', this.innerText)">${escapeHtml(groups.startupContest.desc)}</p>
+            </div>
+          </div>
+          ${renderPhotoFrames(groups.startupContest.frames, 'startupContest', 'frames-grid-2')}
+        </article>
+
+        <!-- 3 & 4. 1 khung Hùng biện Tiếng Anh + 1 khung Trung tâm Tiếng Anh -->
+        <div class="awards-single-row">
+          <article class="award-group-card">
+            <div class="award-group-head">
+              <div>
+                <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('englishSpeaking', 'title', this.innerText)">${escapeHtml(groups.englishSpeaking.title)}</h4>
+                <div class="award-group-meta" data-editable onblur="updateAwardGroupText('englishSpeaking', 'meta', this.innerText)">${escapeHtml(groups.englishSpeaking.meta)}</div>
+                <p class="award-group-desc" data-editable onblur="updateAwardGroupText('englishSpeaking', 'desc', this.innerText)">${escapeHtml(groups.englishSpeaking.desc)}</p>
+              </div>
+            </div>
+            ${renderPhotoFrames(groups.englishSpeaking.frames, 'englishSpeaking', '')}
+          </article>
+
+          <article class="award-group-card">
+            <div class="award-group-head">
+              <div>
+                <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('englishCenter', 'title', this.innerText)">${escapeHtml(groups.englishCenter.title)}</h4>
+                <div class="award-group-meta" data-editable onblur="updateAwardGroupText('englishCenter', 'meta', this.innerText)">${escapeHtml(groups.englishCenter.meta)}</div>
+                <p class="award-group-desc" data-editable onblur="updateAwardGroupText('englishCenter', 'desc', this.innerText)">${escapeHtml(groups.englishCenter.desc)}</p>
+              </div>
+            </div>
+            ${renderPhotoFrames(groups.englishCenter.frames, 'englishCenter', '')}
+          </article>
+        </div>
+      `;
+
+      syncContentEditableState();
+    }
+
+    function renderMediaSlotHtml(slotObj, uploadJsCall) {
+      let mediaHtml = `
+        <div class="media-slot-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span>${escapeHtml(slotObj.label || 'Khung ảnh/video')}<br/>(Bật Chỉnh sửa để tải)</span>
+        </div>
+      `;
+
+      if (slotObj.media) {
+        if (slotObj.mediaType === 'video') {
+          mediaHtml = `<video src="${slotObj.media}" controls preload="metadata"></video>`;
+        } else {
+          mediaHtml = `<img src="${slotObj.media}" alt="${escapeHtml(slotObj.label || 'Ảnh sản phẩm')}" style="cursor:pointer;" onclick="openLightbox('${slotObj.media}', 'image')" />`;
+        }
+      }
+
+      return `
+        <div class="media-slot">
+          ${mediaHtml}
+          <div class="media-slot-actions">
+            ${slotObj.media ? `<button class="btn-mini" type="button" onclick="openLightbox('${slotObj.media}', '${slotObj.mediaType || 'image'}')">Phóng to</button>` : ''}
+            <button class="btn-mini edit-only" type="button" onclick="${uploadJsCall}">Tải ảnh/video</button>
           </div>
         </div>
+      `;
+    }
+
+    function renderProjectsSection() {
+      // 1. Render phần riêng Sản phẩm Ý tưởng khởi nghiệp (2 khung ảnh)
+      const feat = appData.featuredStartup;
+      const featContainer = document.getElementById('featuredStartupContainer');
+      featContainer.innerHTML = `
+        <article class="featured-project-card">
+          <div class="featured-project-grid">
+            <div>
+              <div class="tag-row" style="margin-bottom: 10px;">
+                <span class="category-tag" data-editable onblur="updateFeaturedStartup('tag', this.innerText)">${escapeHtml(feat.tag)}</span>
+                <span class="date-tag" data-editable onblur="updateFeaturedStartup('date', this.innerText)">${escapeHtml(feat.date)}</span>
+              </div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.95rem; font-weight: 600; line-height: 1.2; margin-bottom: 14px;" data-editable onblur="updateFeaturedStartup('title', this.innerText)">${escapeHtml(feat.title)}</h3>
+              <div class="showcase-meta" style="margin-bottom: 8px;"><strong>Vai trò:</strong> <span data-editable onblur="updateFeaturedStartup('role', this.innerText)">${escapeHtml(feat.role)}</span></div>
+              <div class="showcase-meta" style="margin-bottom: 12px;"><strong>Nhiệm vụ &amp; Giải pháp:</strong> <span data-editable onblur="updateFeaturedStartup('task', this.innerText)">${escapeHtml(feat.task)}</span></div>
+              <p class="prose-text" data-editable onblur="updateFeaturedStartup('desc', this.innerText)">${escapeHtml(feat.desc)}</p>
+            </div>
+
+            <div class="frames-grid-2">
+              ${feat.mediaSlots.map((slot, sIdx) => `
+                <div class="photo-frame-card">
+                  ${renderMediaSlotHtml(slot, `uploadFeaturedStartupMedia(${sIdx})`)}
+                  <div class="photo-frame-caption" data-editable onblur="updateFeaturedStartupSlotLabel(${sIdx}, this.innerText)">${escapeHtml(slot.label)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+
+      // 2. Render các dự án thêm sau (mỗi dự án sẵn 2 khung ảnh)
+      const projContainer = document.getElementById('projectsContainer');
+      projContainer.innerHTML = appData.projects.map((item, idx) => `
+        <article class="showcase-card">
+          <div class="project-dual-media">
+            ${item.mediaSlots.map((slot, sIdx) => renderMediaSlotHtml(slot, `uploadProjectMedia(${idx}, ${sIdx})`)).join('')}
+          </div>
+          <div class="showcase-body">
+            <div class="tag-row">
+              <span class="category-tag" data-editable onblur="updateShowcaseField('projects', ${idx}, 'tag', this.innerText)">${escapeHtml(item.tag)}</span>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="date-tag" data-editable onblur="updateShowcaseField('projects', ${idx}, 'date', this.innerText)">${escapeHtml(item.date)}</span>
+                <button class="btn-mini edit-only" type="button" onclick="deleteShowcaseItem('projects', ${idx})">Xóa</button>
+              </div>
+            </div>
+            <h3 class="showcase-title" data-editable onblur="updateShowcaseField('projects', ${idx}, 'title', this.innerText)">${escapeHtml(item.title)}</h3>
+            <div class="showcase-meta"><strong>Vai trò:</strong> <span data-editable onblur="updateShowcaseField('projects', ${idx}, 'role', this.innerText)">${escapeHtml(item.role)}</span></div>
+            <div class="showcase-meta"><strong>Nhiệm vụ:</strong> <span data-editable onblur="updateShowcaseField('projects', ${idx}, 'task', this.innerText)">${escapeHtml(item.task)}</span></div>
+            <p class="showcase-desc" data-editable onblur="updateShowcaseField('projects', ${idx}, 'desc', this.innerText)">${escapeHtml(item.desc)}</p>
+          </div>
+        </article>
       `).join('');
+
       syncContentEditableState();
     }
 
@@ -2101,7 +2424,7 @@
       renderHeroImages();
       renderGrades();
       renderAwards();
-      renderShowcaseList('projects', 'projectsContainer');
+      renderProjectsSection();
       renderShowcaseList('activities', 'activitiesContainer', currentActivityFilter);
       renderShowcaseList('skills', 'skillsContainer');
       renderShowcaseList('ethics', 'ethicsContainer');
@@ -2117,7 +2440,6 @@
       });
     }
 
-    // Lưu các khối văn bản tĩnh ở Home
     document.addEventListener('blur', (e) => {
       const el = e.target;
       if (el.matches('[data-editable][data-key]')) {
@@ -2156,11 +2478,37 @@
       });
     }
 
-    function uploadAwardImage(index) {
+    function uploadTranscriptProof() {
       triggerFileUpload('image/*', (dataUrl) => {
-        appData.awards[index].media = dataUrl;
+        appData.transcriptProof.media = dataUrl;
+        saveData();
+        renderGrades();
+      });
+    }
+
+    function uploadAwardGroupImage(groupKey, frameIdx) {
+      triggerFileUpload('image/*', (dataUrl) => {
+        appData.awardGroups[groupKey].frames[frameIdx].media = dataUrl;
         saveData();
         renderAwards();
+      });
+    }
+
+    function uploadFeaturedStartupMedia(slotIdx) {
+      triggerFileUpload('image/*,video/*', (dataUrl, mediaType) => {
+        appData.featuredStartup.mediaSlots[slotIdx].media = dataUrl;
+        appData.featuredStartup.mediaSlots[slotIdx].mediaType = mediaType;
+        saveData();
+        renderProjectsSection();
+      });
+    }
+
+    function uploadProjectMedia(projIdx, slotIdx) {
+      triggerFileUpload('image/*,video/*', (dataUrl, mediaType) => {
+        appData.projects[projIdx].mediaSlots[slotIdx].media = dataUrl;
+        appData.projects[projIdx].mediaSlots[slotIdx].mediaType = mediaType;
+        saveData();
+        renderProjectsSection();
       });
     }
 
@@ -2173,14 +2521,14 @@
       });
     }
 
-    // CRUD Operations
+    // Update handlers
     function updateGrade(idx, field, val) {
       appData.grades[idx][field] = val.trim();
       saveData(true);
     }
 
     function addGradeRow() {
-      appData.grades.push({ subject: "[Môn học mới]", hk1: "0.0", hk2: "0.0", note: "—" });
+      appData.grades.push({ subject: "[Môn học mới]", avg9: "0.0", note: "—" });
       saveData();
       renderGrades();
     }
@@ -2191,26 +2539,29 @@
       renderGrades();
     }
 
-    function updateAward(idx, field, val) {
-      appData.awards[idx][field] = val.trim();
+    function updateTranscriptProof(field, val) {
+      appData.transcriptProof[field] = val.trim();
       saveData(true);
     }
 
-    function addAwardItem() {
-      appData.awards.push({
-        title: "[Tên giải thưởng / Giấy khen mới]",
-        meta: "2026",
-        desc: "Mô tả ngắn về thành tích đạt được.",
-        media: ""
-      });
-      saveData();
-      renderAwards();
+    function updateAwardGroupText(groupKey, field, val) {
+      appData.awardGroups[groupKey][field] = val.trim();
+      saveData(true);
     }
 
-    function deleteAward(idx) {
-      appData.awards.splice(idx, 1);
-      saveData();
-      renderAwards();
+    function updateAwardFrameLabel(groupKey, frameIdx, val) {
+      appData.awardGroups[groupKey].frames[frameIdx].label = val.trim();
+      saveData(true);
+    }
+
+    function updateFeaturedStartup(field, val) {
+      appData.featuredStartup[field] = val.trim();
+      saveData(true);
+    }
+
+    function updateFeaturedStartupSlotLabel(slotIdx, val) {
+      appData.featuredStartup.mediaSlots[slotIdx].label = val.trim();
+      saveData(true);
     }
 
     function updateShowcaseField(sectionKey, idx, field, val) {
@@ -2220,7 +2571,18 @@
 
     function addShowcaseItem(sectionKey) {
       const defaults = {
-        projects: { tag: "Dự án mới", date: "2026", title: "[Tên dự án học tập]", role: "[Vai trò]", task: "[Nhiệm vụ]", desc: "Mô tả sản phẩm và quá trình thực hiện.", media: "", mediaType: "" },
+        projects: {
+          tag: "Dự án mới",
+          date: "2026",
+          title: "[Tên dự án học tập]",
+          role: "[Vai trò]",
+          task: "[Nhiệm vụ]",
+          desc: "Mô tả sản phẩm và quá trình thực hiện.",
+          mediaSlots: [
+            { label: "Khung ảnh 01", media: "", mediaType: "" },
+            { label: "Khung ảnh 02", media: "", mediaType: "" }
+          ]
+        },
         activities: { tag: "Câu lạc bộ", date: "2026", title: "[Tên hoạt động ngoại khóa]", role: "[Vai trò]", task: "[Kỹ năng rèn luyện]", desc: "Mô tả trải nghiệm và minh chứng tham gia.", media: "", mediaType: "" },
         skills: { tag: "Ngoại ngữ", date: "2026", title: "[Tên chứng chỉ / Năng lực]", role: "[Điểm số / Mức độ]", task: "[Đơn vị cấp]", desc: "Mô tả chứng chỉ ngoại ngữ hoặc tin học.", media: "", mediaType: "" },
         ethics: { tag: "Thiện nguyện", date: "2026", title: "[Hoạt động cộng đồng mới]", role: "[Vai trò]", task: "[Ý nghĩa / Giấy xác nhận]", desc: "Mô tả hoạt động thiện nguyện hoặc công tác xã hội.", media: "", mediaType: "" }
@@ -2271,7 +2633,7 @@
     }
 
     /* ======================================================================
-       UI INTERACTIONS (Edit Toggle, Filter, Lightbox, Navbar, Scroll Reveal)
+       UI INTERACTIONS
        ====================================================================== */
     document.getElementById('editModeBtn').addEventListener('click', function () {
       const active = document.body.classList.toggle('edit-mode');
@@ -2336,7 +2698,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Scroll Reveal & Active Nav Link Highlight
     function initObservers() {
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -2364,7 +2725,6 @@
       }, { passive: true });
     }
 
-    // Khởi tạo ứng dụng
     renderAll();
     initObservers();
   </script>
