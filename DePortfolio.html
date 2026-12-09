@@ -1901,7 +1901,40 @@
        ====================================================================== -->
   <script>
     const STORAGE_KEY = 'bravy_portfolio_v2';
-
+const DB_NAME = 'bravy_portfolio', STORE = 'kv';
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbGet(k) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const q = db.transaction(STORE).objectStore(STORE).get(k);
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => rej(q.error);
+  });
+}
+async function idbSet(k, v) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const t = db.transaction(STORE, 'readwrite');
+    t.objectStore(STORE).put(v, k);
+    t.oncomplete = () => res();
+    t.onerror = () => rej(t.error);
+  });
+}
+async function idbDel(k) {
+  const db = await idb();
+  return new Promise((res) => {
+    const t = db.transaction(STORE, 'readwrite');
+    t.objectStore(STORE).delete(k);
+    t.oncomplete = () => res();
+  });
+}
     const defaultData = {
       texts: {},
       heroImages: ["", "", ""],
@@ -2089,29 +2122,28 @@
       ]
     };
 
-    let appData = loadData();
+    let appData = structuredClone(defaultData);
     let currentActivityFilter = 'all';
     let pendingUploadCallback = null;
 
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultData);
-        const parsed = JSON.parse(raw);
-        return { ...structuredClone(defaultData), ...parsed };
-      } catch (e) {
-        return structuredClone(defaultData);
-      }
+  async function loadData() {
+  try {
+    let saved = await idbGet(STORAGE_KEY);
+    if (!saved) {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw);
     }
+    return { ...structuredClone(defaultData), ...(saved || {}) };
+  } catch (e) {
+    return structuredClone(defaultData);
+  }
+}
 
-    function saveData(silent = false) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-        if (!silent) showToast("Đã lưu thay đổi vào trình duyệt");
-      } catch (err) {
-        showToast("Dung lượng ảnh/video quá lớn cho bộ nhớ tạm. Hãy dùng ảnh nhẹ hơn hoặc Xuất JSON.");
-      }
-    }
+function saveData(silent = false) {
+  idbSet(STORAGE_KEY, appData)
+    .then(() => { if (!silent) showToast("Đã lưu thay đổi"); })
+    .catch(() => showToast("Không lưu được, hãy dùng ảnh nhẹ hơn hoặc Xuất JSON."));
+}
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -2457,18 +2489,41 @@
       input.click();
     }
 
-    document.getElementById('globalFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file || !pendingUploadCallback) return;
+    async function compressImage(file, maxSize = 1600, quality = 0.82) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const scale = Math.min(1, maxSize / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bmp.width * scale);
+  canvas.height = Math.round(bmp.height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', quality);
+}
 
-      const isVideo = file.type.startsWith('video/');
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        pendingUploadCallback(ev.target.result, isVideo ? 'video' : 'image');
-        pendingUploadCallback = null;
-      };
-      reader.readAsDataURL(file);
-    });
+document.getElementById('globalFileInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file || !pendingUploadCallback) return;
+  const cb = pendingUploadCallback;
+  pendingUploadCallback = null;
+
+  if (file.type.startsWith('video/')) {
+    if (file.size > 15 * 1024 * 1024) {
+      showToast("Video quá nặng (>15MB). Hãy dùng ảnh hoặc video ngắn hơn.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => cb(ev.target.result, 'video');
+    reader.readAsDataURL(file);
+  } else {
+    try {
+      cb(await compressImage(file), 'image');
+    } catch {
+      showToast("Không đọc được ảnh này, hãy thử ảnh khác.");
+    }
+  }
+});
 
     function uploadHeroImage(index) {
       triggerFileUpload('image/*', (dataUrl) => {
@@ -2626,11 +2681,12 @@
       reader.readAsText(file);
     });
 
-    function resetPortfolioData() {
-      if (!confirm("Khôi phục toàn bộ nội dung và ảnh về trạng thái mặc định ban đầu?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
-    }
+   async function resetPortfolioData() {
+  if (!confirm("Khôi phục toàn bộ nội dung và ảnh về trạng thái mặc định ban đầu?")) return;
+  await idbDel(STORAGE_KEY);
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
 
     /* ======================================================================
        UI INTERACTIONS
@@ -2725,8 +2781,12 @@
       }, { passive: true });
     }
 
-    renderAll();
-    initObservers();
+   (async () => {
+  appData = await loadData();
+  renderAll();
+  initObservers();
+  if (navigator.storage?.persist) navigator.storage.persist();
+})();
   </script>
 </body>
 </html>
