@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Thư viện Supabase JS v2 qua CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     /* ==========================================================================
        1. DESIGN SYSTEM & CSS VARIABLES
@@ -235,6 +238,27 @@
       box-shadow: 0 0 20px rgba(149, 21, 22, 0.45);
     }
 
+    .btn-logout-nav {
+      display: none;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      border: 1px solid rgba(184, 28, 29, 0.5);
+      color: #ffb3b3;
+      background: rgba(149, 21, 22, 0.14);
+      transition: all var(--transition);
+    }
+
+    .btn-logout-nav:hover {
+      background: var(--accent-red);
+      color: #fff;
+    }
+
+    body.is-authenticated .btn-logout-nav {
+      display: inline-flex;
+    }
+
     .mobile-toggle {
       display: none;
       width: 38px;
@@ -272,7 +296,7 @@
       max-width: calc(100vw - 40px);
     }
 
-    body.edit-mode .edit-toolbar {
+    body.is-authenticated.edit-mode .edit-toolbar {
       display: flex;
     }
 
@@ -306,7 +330,7 @@
       color: #fff;
     }
 
-    body.edit-mode [data-editable] {
+    body.is-authenticated.edit-mode [data-editable] {
       outline: 1px dashed rgba(245, 242, 233, 0.35);
       outline-offset: 4px;
       border-radius: 3px;
@@ -314,7 +338,7 @@
       transition: outline-color 0.2s;
     }
 
-    body.edit-mode [data-editable]:focus {
+    body.is-authenticated.edit-mode [data-editable]:focus {
       outline: 1.5px solid var(--accent-red-hover);
       background: rgba(149, 21, 22, 0.08);
     }
@@ -323,7 +347,7 @@
       display: none !important;
     }
 
-    body.edit-mode .edit-only {
+    body.is-authenticated.edit-mode .edit-only {
       display: inline-flex !important;
     }
 
@@ -472,6 +496,12 @@
     .btn-primary:hover {
       background: var(--accent-red-hover);
       transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-outline {
@@ -788,7 +818,7 @@
     }
 
     /* ==========================================================================
-       6. SECTION 2: HỌC TẬP & CHUYÊN MÔN (Cập nhật Bảng điểm Lớp 9 + Khung ảnh + Giấy khen)
+       6. SECTION 2: HỌC TẬP & CHUYÊN MÔN
        ========================================================================== */
     .transcript-evidence-grid {
       display: grid;
@@ -875,7 +905,6 @@
       border: 1px dashed var(--border-strong);
     }
 
-    /* Giấy khen & Giải thưởng */
     .awards-section-header {
       display: flex;
       justify-content: space-between;
@@ -929,21 +958,18 @@
       margin-top: 6px;
     }
 
-    /* 4 khung ảnh liền kề nhau */
     .frames-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
 
-    /* 2 khung ảnh liền kề nhau */
     .frames-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    /* 2 thẻ 1-khung xếp cạnh nhau */
     .awards-single-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1311,7 +1337,7 @@
     }
 
     /* ==========================================================================
-       9. LIGHTBOX & TOAST & SCROLL ANIMATION
+       9. LIGHTBOX, LOGIN MODAL, TOAST & SCROLL ANIMATION
        ========================================================================== */
     .lightbox {
       position: fixed;
@@ -1363,6 +1389,71 @@
       justify-content: center;
     }
 
+    /* Modal đăng nhập chủ sở hữu */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2100;
+      background: rgba(8, 8, 8, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .login-modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(160deg, #1b1515 0%, #161616 100%);
+      border: 1px solid rgba(149, 21, 22, 0.45);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .login-modal-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .login-error {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(184, 28, 29, 0.16);
+      border: 1px solid rgba(184, 28, 29, 0.55);
+      color: #ffb3b3;
+      font-size: 0.82rem;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .login-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1378,6 +1469,8 @@
       opacity: 0;
       transition: all 0.3s ease;
       pointer-events: none;
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
 
     .toast.show {
@@ -1501,7 +1594,7 @@
         <li><a href="#academics">Học tập</a></li>
         <li><a href="#projects">Dự án</a></li>
         <li><a href="#activities">Ngoại khóa</a></li>
-        <li><a href="#skills">Ngoại ngữ & Tin học</a></li>
+        <li><a href="#skills">Ngoại ngữ &amp; Tin học</a></li>
         <li><a href="#ethics">Cộng đồng</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -1511,6 +1604,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           <span id="editModeBtnText">Chỉnh sửa</span>
         </button>
+        <button class="btn-logout-nav" id="logoutNavBtn" type="button" title="Đăng xuất tài khoản chủ">Đăng xuất</button>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu">
           <span></span><span></span><span></span>
         </button>
@@ -1518,12 +1612,14 @@
     </div>
   </header>
 
-  <!-- Floating Toolbar khi ở chế độ Edit Mode -->
+  <!-- Floating Toolbar khi ở chế độ Edit Mode (chỉ hiện khi đã đăng nhập) -->
   <div class="edit-toolbar">
-    <span class="edit-toolbar-label">Đang ở chế độ chỉnh sửa (Tự động lưu)</span>
-    <button class="btn-tool" type="button" onclick="exportPortfolioData()">Xuất JSON</button>
-    <button class="btn-tool" type="button" onclick="document.getElementById('importJsonInput').click()">Nhập JSON</button>
-    <button class="btn-tool btn-tool-danger" type="button" onclick="resetPortfolioData()">Khôi phục mặc định</button>
+    <span class="edit-toolbar-label">Đang ở chế độ chỉnh sửa (Tự động lưu Cloud)</span>
+    <button class="btn-tool" type="button" id="exportJsonBtn">Xuất JSON</button>
+    <button class="btn-tool" type="button" id="importJsonBtn">Nhập JSON</button>
+    <button class="btn-tool" type="button" id="migrateLegacyBtn">Di chuyển dữ liệu cũ</button>
+    <button class="btn-tool btn-tool-danger" type="button" id="resetDataBtn">Khôi phục mặc định</button>
+    <button class="btn-tool btn-tool-danger" type="button" id="logoutToolbarBtn">Đăng xuất</button>
   </div>
 
   <!-- ======================================================================
@@ -1567,21 +1663,21 @@
                 <div class="collage-placeholder">
                   <span>Khung ảnh 01<br />(Chân dung chính)</span>
                 </div>
-                <button class="upload-overlay-btn edit-only" type="button" onclick="uploadHeroImage(0)">Tải ảnh 1</button>
+                <button class="upload-overlay-btn edit-only" type="button" data-action="upload-hero" data-slot="0">Tải ảnh 1</button>
               </div>
 
               <div class="collage-card collage-card-2" data-hero-slot="1">
                 <div class="collage-placeholder">
                   <span>Khung ảnh 02<br />(Thể thao / Hoạt động)</span>
                 </div>
-                <button class="upload-overlay-btn edit-only" type="button" onclick="uploadHeroImage(1)">Tải ảnh 2</button>
+                <button class="upload-overlay-btn edit-only" type="button" data-action="upload-hero" data-slot="1">Tải ảnh 2</button>
               </div>
 
               <div class="collage-card collage-card-3" data-hero-slot="2">
                 <div class="collage-placeholder">
                   <span>Khung ảnh 03<br />(Phong cách cá nhân)</span>
                 </div>
-                <button class="upload-overlay-btn edit-only" type="button" onclick="uploadHeroImage(2)">Tải ảnh 3</button>
+                <button class="upload-overlay-btn edit-only" type="button" data-action="upload-hero" data-slot="2">Tải ảnh 3</button>
               </div>
             </div>
 
@@ -1596,8 +1692,8 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">01 / Giới thiệu & Tự phản tư</div>
-            <h2 class="section-title">Chân dung & Tư duy</h2>
+            <div class="section-eyebrow">01 / Giới thiệu &amp; Tự phản tư</div>
+            <h2 class="section-title">Chân dung &amp; Tư duy</h2>
           </div>
           <p class="section-subtitle">Hành trình khám phá bản thân, tích lũy tri thức và kiến tạo giá trị bền vững.</p>
         </div>
@@ -1672,18 +1768,17 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">02 / Học tập & Chuyên môn</div>
-            <h2 class="section-title">Bảng điểm & Thành tích</h2>
+            <div class="section-eyebrow">02 / Học tập &amp; Chuyên môn</div>
+            <h2 class="section-title">Bảng điểm &amp; Thành tích</h2>
           </div>
           <p class="section-subtitle">Bảng điểm trung bình cả năm các môn Lớp 9, ảnh minh chứng học bạ cùng hệ thống giấy khen và giải thưởng đã đạt được.</p>
         </div>
 
-        <!-- Phần 1: Bảng điểm trung bình cả năm Lớp 9 + Khung ảnh minh chứng -->
         <div class="transcript-evidence-grid reveal">
           <div class="table-wrapper">
             <div class="table-actions-bar">
               <strong style="font-size: 0.94rem;" data-editable data-key="transcriptTitle">Bảng điểm trung bình cả năm — Lớp 9</strong>
-              <button class="btn-mini edit-only" type="button" onclick="addGradeRow()">+ Thêm môn học</button>
+              <button class="btn-mini edit-only" type="button" id="addGradeRowBtn">+ Thêm môn học</button>
             </div>
             <table class="grade-table">
               <thead>
@@ -1701,7 +1796,6 @@
           <div class="transcript-proof-card" id="transcriptProofCard"></div>
         </div>
 
-        <!-- Phần 2: Kéo xuống — Giấy khen & Giải thưởng -->
         <div class="awards-section-header reveal">
           <div>
             <div class="section-eyebrow">Thành tích nổi bật</div>
@@ -1727,17 +1821,15 @@
           <p class="section-subtitle">Không gian trưng bày sản phẩm cuộc thi Ý tưởng khởi nghiệp và các dự án học tập cá nhân / nhóm.</p>
         </div>
 
-        <!-- Phần riêng: Sản phẩm Ý tưởng khởi nghiệp (2 khung ảnh) -->
         <div class="reveal" id="featuredStartupContainer"></div>
 
-        <!-- Phần dự án thêm vào sau -->
         <div class="reveal">
           <h3 class="subsection-divider-title">Các dự án học tập khác</h3>
           <div class="cards-grid-2" id="projectsContainer"></div>
         </div>
 
         <div class="add-item-bar">
-          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('projects')">+ Thêm khung Dự án học tập</button>
+          <button class="btn-outline edit-only" type="button" data-action="add-showcase" data-section="projects">+ Thêm khung Dự án học tập</button>
         </div>
       </div>
     </section>
@@ -1766,7 +1858,7 @@
         <div class="cards-grid-2 reveal" id="activitiesContainer"></div>
 
         <div class="add-item-bar">
-          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('activities')">+ Thêm Hoạt động ngoại khóa</button>
+          <button class="btn-outline edit-only" type="button" data-action="add-showcase" data-section="activities">+ Thêm Hoạt động ngoại khóa</button>
         </div>
       </div>
     </section>
@@ -1787,7 +1879,7 @@
         <div class="cards-grid-2 reveal" id="skillsContainer"></div>
 
         <div class="add-item-bar">
-          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('skills')">+ Thêm Chứng chỉ Ngoại ngữ / Tin học</button>
+          <button class="btn-outline edit-only" type="button" data-action="add-showcase" data-section="skills">+ Thêm Chứng chỉ Ngoại ngữ / Tin học</button>
         </div>
       </div>
     </section>
@@ -1808,7 +1900,7 @@
         <div class="cards-grid-2 reveal" id="ethicsContainer"></div>
 
         <div class="add-item-bar">
-          <button class="btn-outline edit-only" type="button" onclick="addShowcaseItem('ethics')">+ Thêm Hoạt động Thiện nguyện / Xác nhận</button>
+          <button class="btn-outline edit-only" type="button" data-action="add-showcase" data-section="ethics">+ Thêm Hoạt động Thiện nguyện / Xác nhận</button>
         </div>
       </div>
     </section>
@@ -1846,7 +1938,7 @@
                   <span class="contact-label">Số điện thoại</span>
                   <a href="tel:0888102612" class="contact-value">0888102612</a>
                 </div>
-                <button class="btn-mini" type="button" onclick="copyText('0888102612')">Sao chép</button>
+                <button class="btn-mini" type="button" data-action="copy" data-copy="0888102612">Sao chép</button>
               </div>
 
               <div class="contact-item">
@@ -1854,7 +1946,7 @@
                   <span class="contact-label">Gmail</span>
                   <a href="mailto:hatridung.bb@gmail.com" class="contact-value">hatridung.bb@gmail.com</a>
                 </div>
-                <button class="btn-mini" type="button" onclick="copyText('hatridung.bb@gmail.com')">Sao chép</button>
+                <button class="btn-mini" type="button" data-action="copy" data-copy="hatridung.bb@gmail.com">Sao chép</button>
               </div>
             </div>
           </div>
@@ -1888,57 +1980,76 @@
   </footer>
 
   <!-- Lightbox Modal xem phóng to ảnh/video -->
-  <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
-    <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Đóng">×</button>
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" id="lightboxCloseBtn" aria-label="Đóng">×</button>
     <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+
+  <!-- Modal đăng nhập chủ sở hữu -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <form class="login-modal-card" id="loginForm">
+      <div>
+        <div class="section-eyebrow" style="margin-bottom: 6px;">Xác thực chủ sở hữu</div>
+        <h3 class="login-modal-title">Đăng nhập để chỉnh sửa</h3>
+        <p class="login-modal-sub">Chỉ tài khoản chủ portfolio mới có quyền chỉnh sửa nội dung và tải ảnh/video lên Cloud.</p>
+      </div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <div class="form-group">
+        <label for="loginEmail">Email chủ sở hữu</label>
+        <input class="form-control" id="loginEmail" type="email" autocomplete="email" placeholder="example@gmail.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Mật khẩu</label>
+        <input class="form-control" id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." required />
+      </div>
+
+      <div class="login-actions">
+        <button type="button" class="btn-outline" id="loginCancelBtn">Hủy</button>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn">Đăng nhập</button>
+      </div>
+    </form>
   </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
   <!-- ======================================================================
-       JAVASCRIPT — DỮ LIỆU, RENDER & TRÌNH CHỈNH SỬA TRỰC QUAN
+       JAVASCRIPT — SUPABASE CLOUD STORAGE, DATABASE, AUTH & UI
        ====================================================================== -->
   <script>
-    const STORAGE_KEY = 'bravy_portfolio_v2';
-const DB_NAME = 'bravy_portfolio', STORE = 'kv';
-function idb() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open(DB_NAME, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-}
-async function idbGet(k) {
-  const db = await idb();
-  return new Promise((res, rej) => {
-    const q = db.transaction(STORE).objectStore(STORE).get(k);
-    q.onsuccess = () => res(q.result);
-    q.onerror = () => rej(q.error);
-  });
-}
-async function idbSet(k, v) {
-  const db = await idb();
-  return new Promise((res, rej) => {
-    const t = db.transaction(STORE, 'readwrite');
-    t.objectStore(STORE).put(v, k);
-    t.oncomplete = () => res();
-    t.onerror = () => rej(t.error);
-  });
-}
-async function idbDel(k) {
-  const db = await idb();
-  return new Promise((res) => {
-    const t = db.transaction(STORE, 'readwrite');
-    t.objectStore(STORE).delete(k);
-    t.oncomplete = () => res();
-  });
-}
+    /* ========================================================================
+       CẤU HÌNH SUPABASE — ĐIỀN THÔNG TIN PROJECT CỦA BẠN VÀO ĐÂY
+       (Lấy tại Supabase Dashboard -> Project Settings -> API)
+       ======================================================================== */
+    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co'; // Thay bằng Project URL của bạn
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';       // Thay bằng anon public key của bạn
+
+    const PORTFOLIO_TABLE = 'portfolio_data';
+    const PORTFOLIO_ROW_ID = 'main';
+    const STORAGE_BUCKET = 'portfolio-media';
+    const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // Giới hạn video 50MB
+
+    // Khóa lưu trữ cũ trên trình duyệt (chỉ dùng để di chuyển dữ liệu cũ lên Cloud)
+    const LEGACY_STORAGE_KEY = 'bravy_portfolio_v2';
+    const LEGACY_DB_NAME = 'bravy_portfolio';
+    const LEGACY_STORE_NAME = 'kv';
+
+    const isSupabaseConfigured =
+      Boolean(window.supabase) &&
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
+      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+
+    const supabaseClient = isSupabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL.replace(/\/+$/, ''), SUPABASE_ANON_KEY)
+      : null;
+
     const defaultData = {
       texts: {},
       heroImages: ["", "", ""],
-      // Bảng điểm TB cả năm Lớp 9 đúng 8 môn yêu cầu
       grades: [
         { subject: "Toán", avg9: "[Cập nhật]", note: "—" },
         { subject: "Ngữ Văn", avg9: "[Cập nhật]", note: "—" },
@@ -1949,13 +2060,11 @@ async function idbDel(k) {
         { subject: "KHTN", avg9: "[Cập nhật]", note: "—" },
         { subject: "LS-ĐL", avg9: "[Cập nhật]", note: "—" }
       ],
-      // Khung ghép ảnh minh chứng bảng điểm Lớp 9
       transcriptProof: {
         title: "Ảnh minh chứng Bảng điểm Lớp 9",
         caption: "Ghép ảnh chụp bảng điểm / học bạ tổng kết năm học Lớp 9 tại đây.",
         media: ""
       },
-      // Hệ thống Giấy khen & Giải thưởng theo đúng số lượng khung ảnh
       awardGroups: {
         excellent4Years: {
           title: "Danh hiệu Học sinh Xuất sắc — 4 năm cấp THCS",
@@ -1994,7 +2103,6 @@ async function idbDel(k) {
           ]
         }
       },
-      // Phần riêng cho Sản phẩm Ý tưởng khởi nghiệp (2 khung ảnh)
       featuredStartup: {
         tag: "Sản phẩm nổi bật • Giải Ba cấp Trường",
         date: "2026",
@@ -2007,7 +2115,6 @@ async function idbDel(k) {
           { label: "Ảnh sản phẩm 02", media: "", mediaType: "" }
         ]
       },
-      // Để sẵn 2 khung dự án (mỗi dự án có sẵn 2 khung ảnh chờ thêm sau)
       projects: [
         {
           tag: "Dự án chờ cập nhật #01",
@@ -2123,52 +2230,364 @@ async function idbDel(k) {
     };
 
     let appData = structuredClone(defaultData);
+    let currentUser = null;
     let currentActivityFilter = 'all';
     let pendingUploadCallback = null;
+    let saveDebounceTimer = null;
+    let pendingSaveSilent = true;
 
-  async function loadData() {
-  try {
-    let saved = await idbGet(STORAGE_KEY);
-    if (!saved) {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saved = JSON.parse(raw);
+    /* ========================================================================
+       TIỆN ÍCH AN TOÀN URL, ESCAPE HTML & TOAST
+       ======================================================================== */
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
-    return { ...structuredClone(defaultData), ...(saved || {}) };
-  } catch (e) {
-    return structuredClone(defaultData);
-  }
-}
 
-function saveData(silent = false) {
-  idbSet(STORAGE_KEY, appData)
-    .then(() => { if (!silent) showToast("Đã lưu thay đổi"); })
-    .catch(() => showToast("Không lưu được, hãy dùng ảnh nhẹ hơn hoặc Xuất JSON."));
-}
+    // Chỉ cho phép URL hợp lệ (http/https hoặc data media tạm thời) để tránh XSS
+    function sanitizeMediaUrl(url = '') {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '';
+      if (/^(https?:\/\/|data:(image|video)\/)/i.test(trimmed)) {
+        return trimmed;
+      }
+      return '';
+    }
 
-    function showToast(msg) {
+    function generateUniqueId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    function showToast(msg, persistent = false) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      if (!persistent) {
+        window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+      }
     }
 
-    /* ======================================================================
-       RENDER FUNCTIONS
-       ====================================================================== */
+    // Chuẩn hóa dữ liệu tải từ Supabase hoặc JSON để không bị thiếu trường
+    function normalizeAppData(raw) {
+      const base = structuredClone(defaultData);
+      if (!raw || typeof raw !== 'object') return base;
+
+      const merged = {
+        ...base,
+        texts: { ...base.texts, ...(raw.texts && typeof raw.texts === 'object' ? raw.texts : {}) },
+        heroImages: [0, 1, 2].map((i) => (Array.isArray(raw.heroImages) ? raw.heroImages[i] || '' : '')),
+        grades: Array.isArray(raw.grades) ? raw.grades : base.grades,
+        transcriptProof: { ...base.transcriptProof, ...(raw.transcriptProof || {}) },
+        awardGroups: { ...base.awardGroups },
+        featuredStartup: { ...base.featuredStartup, ...(raw.featuredStartup || {}) },
+        projects: Array.isArray(raw.projects) ? raw.projects : base.projects,
+        activities: Array.isArray(raw.activities) ? raw.activities : base.activities,
+        skills: Array.isArray(raw.skills) ? raw.skills : base.skills,
+        ethics: Array.isArray(raw.ethics) ? raw.ethics : base.ethics
+      };
+
+      Object.keys(base.awardGroups).forEach((key) => {
+        const incoming = raw.awardGroups?.[key];
+        if (incoming) {
+          merged.awardGroups[key] = {
+            ...base.awardGroups[key],
+            ...incoming,
+            frames: Array.isArray(incoming.frames) ? incoming.frames : base.awardGroups[key].frames
+          };
+        }
+      });
+
+      if (!Array.isArray(merged.featuredStartup.mediaSlots)) {
+        merged.featuredStartup.mediaSlots = base.featuredStartup.mediaSlots;
+      }
+
+      return merged;
+    }
+
+    /* ========================================================================
+       ĐỌC & LƯU DỮ LIỆU TỪ SUPABASE DATABASE
+       ======================================================================== */
+    async function loadData() {
+      if (!supabaseClient) {
+        return structuredClone(defaultData);
+      }
+      try {
+        const { data, error } = await supabaseClient
+          .from(PORTFOLIO_TABLE)
+          .select('data')
+          .eq('id', PORTFOLIO_ROW_ID)
+          .maybeSingle();
+
+        if (error) {
+          console.warn('Lỗi tải dữ liệu từ Supabase:', error.message);
+          return structuredClone(defaultData);
+        }
+        if (data && data.data) {
+          return normalizeAppData(data.data);
+        }
+        return structuredClone(defaultData);
+      } catch (err) {
+        console.warn('Không thể kết nối Supabase, dùng dữ liệu mặc định:', err);
+        return structuredClone(defaultData);
+      }
+    }
+
+    // Thực thi lưu ngay lên Supabase (chỉ khi đã đăng nhập)
+    async function persistDataToCloud(silent = false) {
+      if (!supabaseClient || !currentUser) return false;
+      try {
+        const { error } = await supabaseClient
+          .from(PORTFOLIO_TABLE)
+          .upsert(
+            {
+              id: PORTFOLIO_ROW_ID,
+              data: appData,
+              updated_at: new Date().toISOString()
+            },
+            { onConflict: 'id' }
+          );
+
+        if (error) throw error;
+        if (!silent) showToast('Đã lưu thay đổi');
+        return true;
+      } catch (err) {
+        showToast('Lưu thất bại: ' + (err.message || 'Kiểm tra quyền RLS hoặc kết nối mạng'));
+        return false;
+      }
+    }
+
+    // Lưu có debounce ~800ms để tránh gọi liên tục khi gõ chữ
+    function saveData(silent = false) {
+      if (!currentUser) return;
+      if (!silent) pendingSaveSilent = false;
+
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(async () => {
+        const shouldBeSilent = pendingSaveSilent;
+        pendingSaveSilent = true;
+        await persistDataToCloud(shouldBeSilent);
+      }, 800);
+    }
+
+    async function flushPendingSave() {
+      if (saveDebounceTimer) {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = null;
+        const shouldBeSilent = pendingSaveSilent;
+        pendingSaveSilent = true;
+        await persistDataToCloud(shouldBeSilent);
+      }
+    }
+
+    /* ========================================================================
+       XÁC THỰC CHỦ SỞ HỮU (SUPABASE AUTH)
+       ======================================================================== */
+    function updateAuthUI() {
+      const isAuth = Boolean(currentUser);
+      document.body.classList.toggle('is-authenticated', isAuth);
+
+      // Khách chưa đăng nhập tuyệt đối không được bật edit-mode
+      if (!isAuth) {
+        document.body.classList.remove('edit-mode');
+        const editBtn = document.getElementById('editModeBtn');
+        editBtn.classList.remove('active');
+        document.getElementById('editModeBtnText').textContent = 'Chỉnh sửa';
+      }
+      syncContentEditableState();
+    }
+
+    function setEditMode(enabled) {
+      if (!currentUser) {
+        document.body.classList.remove('edit-mode');
+        syncContentEditableState();
+        return;
+      }
+      document.body.classList.toggle('edit-mode', enabled);
+      document.getElementById('editModeBtn').classList.toggle('active', enabled);
+      document.getElementById('editModeBtnText').textContent = enabled ? 'Xong' : 'Chỉnh sửa';
+      syncContentEditableState();
+    }
+
+    function openLoginModal() {
+      if (!supabaseClient) {
+        showToast('Chưa cấu hình SUPABASE_URL và SUPABASE_ANON_KEY trong mã nguồn.');
+        return;
+      }
+      const modal = document.getElementById('loginModal');
+      const errBox = document.getElementById('loginError');
+      errBox.textContent = '';
+      errBox.classList.remove('show');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      setTimeout(() => document.getElementById('loginEmail').focus(), 50);
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('loginModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    async function logoutOwner() {
+      await flushPendingSave();
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      currentUser = null;
+      setEditMode(false);
+      updateAuthUI();
+      showToast('Đã đăng xuất');
+    }
+
+    /* ========================================================================
+       UPLOAD & XÓA FILE TRÊN SUPABASE STORAGE
+       ======================================================================== */
+    function extractStoragePath(publicUrl) {
+      if (!publicUrl || typeof publicUrl !== 'string') return null;
+      const marker = `/storage/v1/object/public/${STORAGE_BUCKET}/`;
+      const idx = publicUrl.indexOf(marker);
+      if (idx === -1) return null;
+      return decodeURIComponent(publicUrl.slice(idx + marker.length).split('?')[0]);
+    }
+
+    async function deleteOldStorageFile(oldUrl) {
+      try {
+        if (!supabaseClient || !currentUser) return;
+        const path = extractStoragePath(oldUrl);
+        if (!path) return;
+        await supabaseClient.storage.from(STORAGE_BUCKET).remove([path]);
+      } catch (err) {
+        // Bỏ qua lỗi xóa file cũ để không làm hỏng luồng chính
+        console.warn('Bỏ qua lỗi xóa file cũ:', err);
+      }
+    }
+
+    async function compressImageToBlob(file, maxSize = 1600, quality = 0.82) {
+      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      try {
+        const scale = Math.min(1, maxSize / Math.max(bmp.width, bmp.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(bmp.width * scale));
+        canvas.height = Math.max(1, Math.round(bmp.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        return await new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('Không thể nén ảnh sang JPEG'));
+          }, 'image/jpeg', quality);
+        });
+      } finally {
+        if (typeof bmp.close === 'function') bmp.close();
+      }
+    }
+
+    function getFileExtension(filename, fallback = 'bin') {
+      const parts = String(filename || '').split('.');
+      const ext = parts.length > 1 ? parts.pop().toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+      return ext || fallback;
+    }
+
+    async function uploadBlobToStorage(blobOrFile, ext, contentType) {
+      if (!supabaseClient || !currentUser) {
+        throw new Error('Bạn cần đăng nhập tài khoản chủ để tải tệp lên.');
+      }
+      const filePath = `uploads/${generateUniqueId()}.${ext}`;
+      const { error } = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, blobOrFile, {
+          contentType: contentType || 'application/octet-stream',
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      const { data } = supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(filePath);
+
+      if (!data?.publicUrl) {
+        throw new Error('Không lấy được URL công khai của tệp.');
+      }
+      return data.publicUrl;
+    }
+
+    function triggerFileUpload(accept, callback) {
+      if (!currentUser) {
+        showToast('Vui lòng đăng nhập để tải tệp lên.');
+        return;
+      }
+      const input = document.getElementById('globalFileInput');
+      input.accept = accept;
+      input.value = '';
+      pendingUploadCallback = callback;
+      input.click();
+    }
+
+    document.getElementById('globalFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      const cb = pendingUploadCallback;
+      pendingUploadCallback = null;
+      if (!file || !cb) return;
+
+      if (!currentUser) {
+        showToast('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+        return;
+      }
+
+      if (file.type.startsWith('video/')) {
+        if (file.size > MAX_VIDEO_BYTES) {
+          showToast('Video vượt quá 50MB. Vui lòng chọn video nhẹ hơn.');
+          return;
+        }
+        try {
+          showToast('Đang tải lên...', true);
+          const ext = getFileExtension(file.name, 'mp4');
+          const publicUrl = await uploadBlobToStorage(file, ext, file.type || 'video/mp4');
+          await cb(publicUrl, 'video');
+        } catch (err) {
+          showToast('Tải video thất bại: ' + (err.message || 'Lỗi không xác định'));
+        }
+      } else if (file.type.startsWith('image/')) {
+        try {
+          showToast('Đang tải lên...', true);
+          const compressedBlob = await compressImageToBlob(file);
+          const publicUrl = await uploadBlobToStorage(compressedBlob, 'jpg', 'image/jpeg');
+          await cb(publicUrl, 'image');
+        } catch (err) {
+          showToast('Tải ảnh thất bại: ' + (err.message || 'Lỗi không xác định'));
+        }
+      } else {
+        showToast('Định dạng tệp không được hỗ trợ. Chỉ nhận ảnh hoặc video.');
+      }
+    });
+
+    /* ========================================================================
+       RENDER GIAO DIỆN (KHÔNG DÙNG INLINE ONCLICK / ONBLUR CHO DỮ LIỆU ĐỘNG)
+       ======================================================================== */
     function restoreStaticTexts() {
-      document.querySelectorAll('[data-editable][data-key]').forEach(el => {
+      document.querySelectorAll('[data-editable][data-key]').forEach((el) => {
         const key = el.getAttribute('data-key');
-        if (appData.texts && appData.texts[key]) {
+        if (appData.texts && typeof appData.texts[key] === 'string' && appData.texts[key] !== '') {
           el.innerHTML = appData.texts[key];
         }
       });
     }
 
     function renderHeroImages() {
-      document.querySelectorAll('[data-hero-slot]').forEach(slot => {
+      document.querySelectorAll('[data-hero-slot]').forEach((slot) => {
         const idx = Number(slot.getAttribute('data-hero-slot'));
-        const src = appData.heroImages[idx];
+        const src = sanitizeMediaUrl(appData.heroImages[idx]);
         const existingMedia = slot.querySelector('img, .collage-placeholder');
         if (existingMedia) existingMedia.remove();
 
@@ -2176,7 +2595,10 @@ function saveData(silent = false) {
           const img = document.createElement('img');
           img.src = src;
           img.alt = `Ảnh chân dung Hà Trí Dũng ${idx + 1}`;
-          img.onclick = () => openLightbox(src, 'image');
+          img.dataset.action = 'open-lightbox';
+          img.dataset.lightboxSrc = src;
+          img.dataset.lightboxType = 'image';
+          img.style.cursor = 'pointer';
           slot.prepend(img);
         } else {
           const ph = document.createElement('div');
@@ -2191,26 +2613,26 @@ function saveData(silent = false) {
       const tbody = document.getElementById('gradesTableBody');
       tbody.innerHTML = appData.grades.map((row, idx) => `
         <tr>
-          <td style="font-weight: 500;" data-editable onblur="updateGrade(${idx}, 'subject', this.innerText)">${escapeHtml(row.subject)}</td>
-          <td><span class="score-pill" data-editable onblur="updateGrade(${idx}, 'avg9', this.innerText)">${escapeHtml(row.avg9)}</span></td>
-          <td style="color: var(--text-secondary);" data-editable onblur="updateGrade(${idx}, 'note', this.innerText)">${escapeHtml(row.note)}</td>
+          <td style="font-weight: 500;" data-editable data-edit="grade" data-idx="${idx}" data-field="subject">${escapeHtml(row.subject)}</td>
+          <td><span class="score-pill" data-editable data-edit="grade" data-idx="${idx}" data-field="avg9">${escapeHtml(row.avg9)}</span></td>
+          <td style="color: var(--text-secondary);" data-editable data-edit="grade" data-idx="${idx}" data-field="note">${escapeHtml(row.note)}</td>
           <td class="edit-only">
-            <button class="btn-mini" type="button" onclick="deleteGradeRow(${idx})">Xóa</button>
+            <button class="btn-mini" type="button" data-action="delete-grade" data-idx="${idx}">Xóa</button>
           </td>
         </tr>
       `).join('');
 
-      // Render khung ảnh minh chứng bảng điểm Lớp 9
       const proof = appData.transcriptProof;
+      const proofUrl = sanitizeMediaUrl(proof.media);
       const proofCard = document.getElementById('transcriptProofCard');
       proofCard.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <strong style="font-family: var(--font-serif); font-size: 1.25rem;" data-editable onblur="updateTranscriptProof('title', this.innerText)">${escapeHtml(proof.title)}</strong>
-          <button class="btn-mini edit-only" type="button" onclick="uploadTranscriptProof()">Tải ảnh bảng điểm</button>
+          <strong style="font-family: var(--font-serif); font-size: 1.25rem;" data-editable data-edit="transcript" data-field="title">${escapeHtml(proof.title)}</strong>
+          <button class="btn-mini edit-only" type="button" data-action="upload-transcript">Tải ảnh bảng điểm</button>
         </div>
-        <div class="media-slot" onclick="${proof.media ? `openLightbox('${proof.media}', 'image')` : ''}" style="${proof.media ? 'cursor:pointer;' : ''}">
-          ${proof.media
-            ? `<img src="${proof.media}" alt="Minh chứng bảng điểm lớp 9" />`
+        <div class="media-slot" ${proofUrl ? `data-action="open-lightbox" data-lightbox-src="${escapeHtml(proofUrl)}" data-lightbox-type="image" style="cursor:pointer;"` : ''}>
+          ${proofUrl
+            ? `<img src="${escapeHtml(proofUrl)}" alt="Minh chứng bảng điểm lớp 9" />`
             : `<div class="media-slot-empty">
                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
@@ -2219,10 +2641,10 @@ function saveData(silent = false) {
                </div>`
           }
           <div class="media-slot-actions">
-            ${proof.media ? `<button class="btn-mini" type="button" onclick="event.stopPropagation(); openLightbox('${proof.media}', 'image')">Phóng to</button>` : ''}
+            ${proofUrl ? `<button class="btn-mini" type="button" data-action="open-lightbox" data-lightbox-src="${escapeHtml(proofUrl)}" data-lightbox-type="image">Phóng to</button>` : ''}
           </div>
         </div>
-        <p style="font-size: 0.84rem; color: var(--text-secondary);" data-editable onblur="updateTranscriptProof('caption', this.innerText)">${escapeHtml(proof.caption)}</p>
+        <p style="font-size: 0.84rem; color: var(--text-secondary);" data-editable data-edit="transcript" data-field="caption">${escapeHtml(proof.caption)}</p>
       `;
 
       syncContentEditableState();
@@ -2231,26 +2653,29 @@ function saveData(silent = false) {
     function renderPhotoFrames(frames, groupKey, gridClass) {
       return `
         <div class="${gridClass}">
-          ${frames.map((frame, fIdx) => `
-            <div class="photo-frame-card">
-              <div class="media-slot" onclick="${frame.media ? `openLightbox('${frame.media}', 'image')` : ''}" style="${frame.media ? 'cursor:pointer;' : ''}">
-                ${frame.media
-                  ? `<img src="${frame.media}" alt="${escapeHtml(frame.label)}" />`
-                  : `<div class="media-slot-empty">
-                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                         <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
-                       </svg>
-                       <span>Khung ảnh 0${fIdx + 1}<br/>(Chỉnh sửa để tải ảnh)</span>
-                     </div>`
-                }
-                <div class="media-slot-actions">
-                  ${frame.media ? `<button class="btn-mini" type="button" onclick="event.stopPropagation(); openLightbox('${frame.media}', 'image')">Phóng to</button>` : ''}
-                  <button class="btn-mini edit-only" type="button" onclick="event.stopPropagation(); uploadAwardGroupImage('${groupKey}', ${fIdx})">Tải ảnh</button>
+          ${frames.map((frame, fIdx) => {
+            const safeSrc = sanitizeMediaUrl(frame.media);
+            return `
+              <div class="photo-frame-card">
+                <div class="media-slot" ${safeSrc ? `data-action="open-lightbox" data-lightbox-src="${escapeHtml(safeSrc)}" data-lightbox-type="image" style="cursor:pointer;"` : ''}>
+                  ${safeSrc
+                    ? `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(frame.label)}" />`
+                    : `<div class="media-slot-empty">
+                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                           <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                         </svg>
+                         <span>Khung ảnh 0${fIdx + 1}<br/>(Chỉnh sửa để tải ảnh)</span>
+                       </div>`
+                  }
+                  <div class="media-slot-actions">
+                    ${safeSrc ? `<button class="btn-mini" type="button" data-action="open-lightbox" data-lightbox-src="${escapeHtml(safeSrc)}" data-lightbox-type="image">Phóng to</button>` : ''}
+                    <button class="btn-mini edit-only" type="button" data-action="upload-award" data-group="${escapeHtml(groupKey)}" data-frame="${fIdx}">Tải ảnh</button>
+                  </div>
                 </div>
+                <div class="photo-frame-caption" data-editable data-edit="award-frame" data-group="${escapeHtml(groupKey)}" data-frame="${fIdx}">${escapeHtml(frame.label)}</div>
               </div>
-              <div class="photo-frame-caption" data-editable onblur="updateAwardFrameLabel('${groupKey}', ${fIdx}, this.innerText)">${escapeHtml(frame.label)}</div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
@@ -2260,38 +2685,35 @@ function saveData(silent = false) {
       const container = document.getElementById('awardsSectionsContainer');
 
       container.innerHTML = `
-        <!-- 1. 4 khung ảnh liền kề nhau: Học sinh Xuất sắc 4 năm cấp 2 -->
         <article class="award-group-card">
           <div class="award-group-head">
             <div>
-              <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('excellent4Years', 'title', this.innerText)">${escapeHtml(groups.excellent4Years.title)}</h4>
-              <div class="award-group-meta" data-editable onblur="updateAwardGroupText('excellent4Years', 'meta', this.innerText)">${escapeHtml(groups.excellent4Years.meta)}</div>
-              <p class="award-group-desc" data-editable onblur="updateAwardGroupText('excellent4Years', 'desc', this.innerText)">${escapeHtml(groups.excellent4Years.desc)}</p>
+              <h4 class="award-group-title" data-editable data-edit="award-group" data-group="excellent4Years" data-field="title">${escapeHtml(groups.excellent4Years.title)}</h4>
+              <div class="award-group-meta" data-editable data-edit="award-group" data-group="excellent4Years" data-field="meta">${escapeHtml(groups.excellent4Years.meta)}</div>
+              <p class="award-group-desc" data-editable data-edit="award-group" data-group="excellent4Years" data-field="desc">${escapeHtml(groups.excellent4Years.desc)}</p>
             </div>
           </div>
           ${renderPhotoFrames(groups.excellent4Years.frames, 'excellent4Years', 'frames-grid-4')}
         </article>
 
-        <!-- 2. 2 khung ảnh: Cuộc thi Ý tưởng khởi nghiệp Giải Ba cấp Trường -->
         <article class="award-group-card">
           <div class="award-group-head">
             <div>
-              <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('startupContest', 'title', this.innerText)">${escapeHtml(groups.startupContest.title)}</h4>
-              <div class="award-group-meta" data-editable onblur="updateAwardGroupText('startupContest', 'meta', this.innerText)">${escapeHtml(groups.startupContest.meta)}</div>
-              <p class="award-group-desc" data-editable onblur="updateAwardGroupText('startupContest', 'desc', this.innerText)">${escapeHtml(groups.startupContest.desc)}</p>
+              <h4 class="award-group-title" data-editable data-edit="award-group" data-group="startupContest" data-field="title">${escapeHtml(groups.startupContest.title)}</h4>
+              <div class="award-group-meta" data-editable data-edit="award-group" data-group="startupContest" data-field="meta">${escapeHtml(groups.startupContest.meta)}</div>
+              <p class="award-group-desc" data-editable data-edit="award-group" data-group="startupContest" data-field="desc">${escapeHtml(groups.startupContest.desc)}</p>
             </div>
           </div>
           ${renderPhotoFrames(groups.startupContest.frames, 'startupContest', 'frames-grid-2')}
         </article>
 
-        <!-- 3 & 4. 1 khung Hùng biện Tiếng Anh + 1 khung Trung tâm Tiếng Anh -->
         <div class="awards-single-row">
           <article class="award-group-card">
             <div class="award-group-head">
               <div>
-                <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('englishSpeaking', 'title', this.innerText)">${escapeHtml(groups.englishSpeaking.title)}</h4>
-                <div class="award-group-meta" data-editable onblur="updateAwardGroupText('englishSpeaking', 'meta', this.innerText)">${escapeHtml(groups.englishSpeaking.meta)}</div>
-                <p class="award-group-desc" data-editable onblur="updateAwardGroupText('englishSpeaking', 'desc', this.innerText)">${escapeHtml(groups.englishSpeaking.desc)}</p>
+                <h4 class="award-group-title" data-editable data-edit="award-group" data-group="englishSpeaking" data-field="title">${escapeHtml(groups.englishSpeaking.title)}</h4>
+                <div class="award-group-meta" data-editable data-edit="award-group" data-group="englishSpeaking" data-field="meta">${escapeHtml(groups.englishSpeaking.meta)}</div>
+                <p class="award-group-desc" data-editable data-edit="award-group" data-group="englishSpeaking" data-field="desc">${escapeHtml(groups.englishSpeaking.desc)}</p>
               </div>
             </div>
             ${renderPhotoFrames(groups.englishSpeaking.frames, 'englishSpeaking', '')}
@@ -2300,9 +2722,9 @@ function saveData(silent = false) {
           <article class="award-group-card">
             <div class="award-group-head">
               <div>
-                <h4 class="award-group-title" data-editable onblur="updateAwardGroupText('englishCenter', 'title', this.innerText)">${escapeHtml(groups.englishCenter.title)}</h4>
-                <div class="award-group-meta" data-editable onblur="updateAwardGroupText('englishCenter', 'meta', this.innerText)">${escapeHtml(groups.englishCenter.meta)}</div>
-                <p class="award-group-desc" data-editable onblur="updateAwardGroupText('englishCenter', 'desc', this.innerText)">${escapeHtml(groups.englishCenter.desc)}</p>
+                <h4 class="award-group-title" data-editable data-edit="award-group" data-group="englishCenter" data-field="title">${escapeHtml(groups.englishCenter.title)}</h4>
+                <div class="award-group-meta" data-editable data-edit="award-group" data-group="englishCenter" data-field="meta">${escapeHtml(groups.englishCenter.meta)}</div>
+                <p class="award-group-desc" data-editable data-edit="award-group" data-group="englishCenter" data-field="desc">${escapeHtml(groups.englishCenter.desc)}</p>
               </div>
             </div>
             ${renderPhotoFrames(groups.englishCenter.frames, 'englishCenter', '')}
@@ -2313,7 +2735,10 @@ function saveData(silent = false) {
       syncContentEditableState();
     }
 
-    function renderMediaSlotHtml(slotObj, uploadJsCall) {
+    function renderMediaSlotHtml(slotObj, uploadAttrs) {
+      const safeSrc = sanitizeMediaUrl(slotObj.media);
+      const mediaType = slotObj.mediaType === 'video' ? 'video' : 'image';
+
       let mediaHtml = `
         <div class="media-slot-empty">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -2323,11 +2748,11 @@ function saveData(silent = false) {
         </div>
       `;
 
-      if (slotObj.media) {
-        if (slotObj.mediaType === 'video') {
-          mediaHtml = `<video src="${slotObj.media}" controls preload="metadata"></video>`;
+      if (safeSrc) {
+        if (mediaType === 'video') {
+          mediaHtml = `<video src="${escapeHtml(safeSrc)}" controls preload="metadata"></video>`;
         } else {
-          mediaHtml = `<img src="${slotObj.media}" alt="${escapeHtml(slotObj.label || 'Ảnh sản phẩm')}" style="cursor:pointer;" onclick="openLightbox('${slotObj.media}', 'image')" />`;
+          mediaHtml = `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(slotObj.label || 'Ảnh sản phẩm')}" style="cursor:pointer;" data-action="open-lightbox" data-lightbox-src="${escapeHtml(safeSrc)}" data-lightbox-type="image" />`;
         }
       }
 
@@ -2335,15 +2760,14 @@ function saveData(silent = false) {
         <div class="media-slot">
           ${mediaHtml}
           <div class="media-slot-actions">
-            ${slotObj.media ? `<button class="btn-mini" type="button" onclick="openLightbox('${slotObj.media}', '${slotObj.mediaType || 'image'}')">Phóng to</button>` : ''}
-            <button class="btn-mini edit-only" type="button" onclick="${uploadJsCall}">Tải ảnh/video</button>
+            ${safeSrc ? `<button class="btn-mini" type="button" data-action="open-lightbox" data-lightbox-src="${escapeHtml(safeSrc)}" data-lightbox-type="${mediaType}">Phóng to</button>` : ''}
+            <button class="btn-mini edit-only" type="button" ${uploadAttrs}>Tải ảnh/video</button>
           </div>
         </div>
       `;
     }
 
     function renderProjectsSection() {
-      // 1. Render phần riêng Sản phẩm Ý tưởng khởi nghiệp (2 khung ảnh)
       const feat = appData.featuredStartup;
       const featContainer = document.getElementById('featuredStartupContainer');
       featContainer.innerHTML = `
@@ -2351,20 +2775,20 @@ function saveData(silent = false) {
           <div class="featured-project-grid">
             <div>
               <div class="tag-row" style="margin-bottom: 10px;">
-                <span class="category-tag" data-editable onblur="updateFeaturedStartup('tag', this.innerText)">${escapeHtml(feat.tag)}</span>
-                <span class="date-tag" data-editable onblur="updateFeaturedStartup('date', this.innerText)">${escapeHtml(feat.date)}</span>
+                <span class="category-tag" data-editable data-edit="featured" data-field="tag">${escapeHtml(feat.tag)}</span>
+                <span class="date-tag" data-editable data-edit="featured" data-field="date">${escapeHtml(feat.date)}</span>
               </div>
-              <h3 style="font-family: var(--font-serif); font-size: 1.95rem; font-weight: 600; line-height: 1.2; margin-bottom: 14px;" data-editable onblur="updateFeaturedStartup('title', this.innerText)">${escapeHtml(feat.title)}</h3>
-              <div class="showcase-meta" style="margin-bottom: 8px;"><strong>Vai trò:</strong> <span data-editable onblur="updateFeaturedStartup('role', this.innerText)">${escapeHtml(feat.role)}</span></div>
-              <div class="showcase-meta" style="margin-bottom: 12px;"><strong>Nhiệm vụ &amp; Giải pháp:</strong> <span data-editable onblur="updateFeaturedStartup('task', this.innerText)">${escapeHtml(feat.task)}</span></div>
-              <p class="prose-text" data-editable onblur="updateFeaturedStartup('desc', this.innerText)">${escapeHtml(feat.desc)}</p>
+              <h3 style="font-family: var(--font-serif); font-size: 1.95rem; font-weight: 600; line-height: 1.2; margin-bottom: 14px;" data-editable data-edit="featured" data-field="title">${escapeHtml(feat.title)}</h3>
+              <div class="showcase-meta" style="margin-bottom: 8px;"><strong>Vai trò:</strong> <span data-editable data-edit="featured" data-field="role">${escapeHtml(feat.role)}</span></div>
+              <div class="showcase-meta" style="margin-bottom: 12px;"><strong>Nhiệm vụ &amp; Giải pháp:</strong> <span data-editable data-edit="featured" data-field="task">${escapeHtml(feat.task)}</span></div>
+              <p class="prose-text" data-editable data-edit="featured" data-field="desc">${escapeHtml(feat.desc)}</p>
             </div>
 
             <div class="frames-grid-2">
               ${feat.mediaSlots.map((slot, sIdx) => `
                 <div class="photo-frame-card">
-                  ${renderMediaSlotHtml(slot, `uploadFeaturedStartupMedia(${sIdx})`)}
-                  <div class="photo-frame-caption" data-editable onblur="updateFeaturedStartupSlotLabel(${sIdx}, this.innerText)">${escapeHtml(slot.label)}</div>
+                  ${renderMediaSlotHtml(slot, `data-action="upload-featured" data-slot="${sIdx}"`)}
+                  <div class="photo-frame-caption" data-editable data-edit="featured-slot" data-slot="${sIdx}">${escapeHtml(slot.label)}</div>
                 </div>
               `).join('')}
             </div>
@@ -2372,25 +2796,24 @@ function saveData(silent = false) {
         </article>
       `;
 
-      // 2. Render các dự án thêm sau (mỗi dự án sẵn 2 khung ảnh)
       const projContainer = document.getElementById('projectsContainer');
       projContainer.innerHTML = appData.projects.map((item, idx) => `
         <article class="showcase-card">
           <div class="project-dual-media">
-            ${item.mediaSlots.map((slot, sIdx) => renderMediaSlotHtml(slot, `uploadProjectMedia(${idx}, ${sIdx})`)).join('')}
+            ${(item.mediaSlots || []).map((slot, sIdx) => renderMediaSlotHtml(slot, `data-action="upload-project" data-idx="${idx}" data-slot="${sIdx}"`)).join('')}
           </div>
           <div class="showcase-body">
             <div class="tag-row">
-              <span class="category-tag" data-editable onblur="updateShowcaseField('projects', ${idx}, 'tag', this.innerText)">${escapeHtml(item.tag)}</span>
+              <span class="category-tag" data-editable data-edit="showcase" data-section="projects" data-idx="${idx}" data-field="tag">${escapeHtml(item.tag)}</span>
               <div style="display:flex; gap:8px; align-items:center;">
-                <span class="date-tag" data-editable onblur="updateShowcaseField('projects', ${idx}, 'date', this.innerText)">${escapeHtml(item.date)}</span>
-                <button class="btn-mini edit-only" type="button" onclick="deleteShowcaseItem('projects', ${idx})">Xóa</button>
+                <span class="date-tag" data-editable data-edit="showcase" data-section="projects" data-idx="${idx}" data-field="date">${escapeHtml(item.date)}</span>
+                <button class="btn-mini edit-only" type="button" data-action="delete-showcase" data-section="projects" data-idx="${idx}">Xóa</button>
               </div>
             </div>
-            <h3 class="showcase-title" data-editable onblur="updateShowcaseField('projects', ${idx}, 'title', this.innerText)">${escapeHtml(item.title)}</h3>
-            <div class="showcase-meta"><strong>Vai trò:</strong> <span data-editable onblur="updateShowcaseField('projects', ${idx}, 'role', this.innerText)">${escapeHtml(item.role)}</span></div>
-            <div class="showcase-meta"><strong>Nhiệm vụ:</strong> <span data-editable onblur="updateShowcaseField('projects', ${idx}, 'task', this.innerText)">${escapeHtml(item.task)}</span></div>
-            <p class="showcase-desc" data-editable onblur="updateShowcaseField('projects', ${idx}, 'desc', this.innerText)">${escapeHtml(item.desc)}</p>
+            <h3 class="showcase-title" data-editable data-edit="showcase" data-section="projects" data-idx="${idx}" data-field="title">${escapeHtml(item.title)}</h3>
+            <div class="showcase-meta"><strong>Vai trò:</strong> <span data-editable data-edit="showcase" data-section="projects" data-idx="${idx}" data-field="role">${escapeHtml(item.role)}</span></div>
+            <div class="showcase-meta"><strong>Nhiệm vụ:</strong> <span data-editable data-edit="showcase" data-section="projects" data-idx="${idx}" data-field="task">${escapeHtml(item.task)}</span></div>
+            <p class="showcase-desc" data-editable data-edit="showcase" data-section="projects" data-idx="${idx}" data-field="desc">${escapeHtml(item.desc)}</p>
           </div>
         </article>
       `).join('');
@@ -2407,6 +2830,9 @@ function saveData(silent = false) {
         .filter(({ item }) => filterValue === 'all' || item.tag === filterValue);
 
       container.innerHTML = filtered.map(({ item, idx }) => {
+        const safeSrc = sanitizeMediaUrl(item.media);
+        const mediaType = item.mediaType === 'video' ? 'video' : 'image';
+
         let mediaHtml = `
           <div class="media-slot-empty">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -2415,11 +2841,11 @@ function saveData(silent = false) {
             <span>Khung minh họa ảnh / video<br/>(Bật Chỉnh sửa để tải lên)</span>
           </div>
         `;
-        if (item.media) {
-          if (item.mediaType === 'video') {
-            mediaHtml = `<video src="${item.media}" controls preload="metadata"></video>`;
+        if (safeSrc) {
+          if (mediaType === 'video') {
+            mediaHtml = `<video src="${escapeHtml(safeSrc)}" controls preload="metadata"></video>`;
           } else {
-            mediaHtml = `<img src="${item.media}" alt="${escapeHtml(item.title)}" style="cursor:pointer;" onclick="openLightbox('${item.media}', 'image')" />`;
+            mediaHtml = `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(item.title)}" style="cursor:pointer;" data-action="open-lightbox" data-lightbox-src="${escapeHtml(safeSrc)}" data-lightbox-type="image" />`;
           }
         }
 
@@ -2428,26 +2854,27 @@ function saveData(silent = false) {
             <div class="media-slot">
               ${mediaHtml}
               <div class="media-slot-actions">
-                ${item.media ? `<button class="btn-mini" type="button" onclick="openLightbox('${item.media}', '${item.mediaType || 'image'}')">Phóng to</button>` : ''}
-                <button class="btn-mini edit-only" type="button" onclick="uploadShowcaseMedia('${sectionKey}', ${idx})">Tải ảnh/video</button>
+                ${safeSrc ? `<button class="btn-mini" type="button" data-action="open-lightbox" data-lightbox-src="${escapeHtml(safeSrc)}" data-lightbox-type="${mediaType}">Phóng to</button>` : ''}
+                <button class="btn-mini edit-only" type="button" data-action="upload-showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}">Tải ảnh/video</button>
               </div>
             </div>
             <div class="showcase-body">
               <div class="tag-row">
-                <span class="category-tag" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'tag', this.innerText)">${escapeHtml(item.tag)}</span>
+                <span class="category-tag" data-editable data-edit="showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}" data-field="tag">${escapeHtml(item.tag)}</span>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <span class="date-tag" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'date', this.innerText)">${escapeHtml(item.date)}</span>
-                  <button class="btn-mini edit-only" type="button" onclick="deleteShowcaseItem('${sectionKey}', ${idx})">Xóa</button>
+                  <span class="date-tag" data-editable data-edit="showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}" data-field="date">${escapeHtml(item.date)}</span>
+                  <button class="btn-mini edit-only" type="button" data-action="delete-showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}">Xóa</button>
                 </div>
               </div>
-              <h3 class="showcase-title" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'title', this.innerText)">${escapeHtml(item.title)}</h3>
-              <div class="showcase-meta"><strong>Vai trò:</strong> <span data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'role', this.innerText)">${escapeHtml(item.role)}</span></div>
-              <div class="showcase-meta"><strong>Nhiệm vụ:</strong> <span data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'task', this.innerText)">${escapeHtml(item.task)}</span></div>
-              <p class="showcase-desc" data-editable onblur="updateShowcaseField('${sectionKey}', ${idx}, 'desc', this.innerText)">${escapeHtml(item.desc)}</p>
+              <h3 class="showcase-title" data-editable data-edit="showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}" data-field="title">${escapeHtml(item.title)}</h3>
+              <div class="showcase-meta"><strong>Vai trò:</strong> <span data-editable data-edit="showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}" data-field="role">${escapeHtml(item.role)}</span></div>
+              <div class="showcase-meta"><strong>Nhiệm vụ:</strong> <span data-editable data-edit="showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}" data-field="task">${escapeHtml(item.task)}</span></div>
+              <p class="showcase-desc" data-editable data-edit="showcase" data-section="${escapeHtml(sectionKey)}" data-idx="${idx}" data-field="desc">${escapeHtml(item.desc)}</p>
             </div>
           </article>
         `;
       }).join('');
+
       syncContentEditableState();
     }
 
@@ -2462,198 +2889,235 @@ function saveData(silent = false) {
       renderShowcaseList('ethics', 'ethicsContainer');
     }
 
-    /* ======================================================================
-       EDIT & UPLOAD HANDLERS
-       ====================================================================== */
+    /* ========================================================================
+       CHỈNH SỬA TRỰC TIẾP (CONTENTEDITABLE) & DELEGATED EVENT LISTENERS
+       ======================================================================== */
     function syncContentEditableState() {
-      const isEditing = document.body.classList.contains('edit-mode');
-      document.querySelectorAll('[data-editable]').forEach(el => {
+      const isEditing = Boolean(currentUser) && document.body.classList.contains('edit-mode');
+      document.querySelectorAll('[data-editable]').forEach((el) => {
         el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
       });
     }
 
+    // Lắng nghe sự kiện rời ô chữ để cập nhật appData và lưu debounced lên Supabase
     document.addEventListener('blur', (e) => {
+      if (!currentUser || !document.body.classList.contains('edit-mode')) return;
       const el = e.target;
-      if (el.matches('[data-editable][data-key]')) {
+      if (!el || typeof el.matches !== 'function' || !el.matches('[data-editable]')) return;
+
+      if (el.hasAttribute('data-key')) {
         const key = el.getAttribute('data-key');
         appData.texts[key] = el.innerHTML;
         saveData(true);
+        return;
+      }
+
+      const editType = el.getAttribute('data-edit');
+      const val = el.innerText.trim();
+
+      if (editType === 'grade') {
+        const idx = Number(el.dataset.idx);
+        const field = el.dataset.field;
+        if (appData.grades[idx]) {
+          appData.grades[idx][field] = val;
+          saveData(true);
+        }
+      } else if (editType === 'transcript') {
+        const field = el.dataset.field;
+        appData.transcriptProof[field] = val;
+        saveData(true);
+      } else if (editType === 'award-group') {
+        const group = el.dataset.group;
+        const field = el.dataset.field;
+        if (appData.awardGroups[group]) {
+          appData.awardGroups[group][field] = val;
+          saveData(true);
+        }
+      } else if (editType === 'award-frame') {
+        const group = el.dataset.group;
+        const frameIdx = Number(el.dataset.frame);
+        if (appData.awardGroups[group]?.frames?.[frameIdx]) {
+          appData.awardGroups[group].frames[frameIdx].label = val;
+          saveData(true);
+        }
+      } else if (editType === 'featured') {
+        const field = el.dataset.field;
+        appData.featuredStartup[field] = val;
+        saveData(true);
+      } else if (editType === 'featured-slot') {
+        const slotIdx = Number(el.dataset.slot);
+        if (appData.featuredStartup.mediaSlots[slotIdx]) {
+          appData.featuredStartup.mediaSlots[slotIdx].label = val;
+          saveData(true);
+        }
+      } else if (editType === 'showcase') {
+        const section = el.dataset.section;
+        const idx = Number(el.dataset.idx);
+        const field = el.dataset.field;
+        if (appData[section]?.[idx]) {
+          appData[section][idx][field] = val;
+          saveData(true);
+        }
       }
     }, true);
 
-    function triggerFileUpload(accept, callback) {
-      const input = document.getElementById('globalFileInput');
-      input.accept = accept;
-      input.value = '';
-      pendingUploadCallback = callback;
-      input.click();
-    }
+    // Xử lý tập trung các nút hành động qua data-action (tránh inline onclick)
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
 
-    async function compressImage(file, maxSize = 1600, quality = 0.82) {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const scale = Math.min(1, maxSize / Math.max(bmp.width, bmp.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bmp.width * scale);
-  canvas.height = Math.round(bmp.height * scale);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', quality);
-}
+      const action = target.dataset.action;
 
-document.getElementById('globalFileInput').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file || !pendingUploadCallback) return;
-  const cb = pendingUploadCallback;
-  pendingUploadCallback = null;
+      if (action === 'open-lightbox') {
+        const src = sanitizeMediaUrl(target.dataset.lightboxSrc);
+        const type = target.dataset.lightboxType === 'video' ? 'video' : 'image';
+        if (src) openLightbox(src, type);
+        return;
+      }
 
-  if (file.type.startsWith('video/')) {
-    if (file.size > 15 * 1024 * 1024) {
-      showToast("Video quá nặng (>15MB). Hãy dùng ảnh hoặc video ngắn hơn.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = ev => cb(ev.target.result, 'video');
-    reader.readAsDataURL(file);
-  } else {
-    try {
-      cb(await compressImage(file), 'image');
-    } catch {
-      showToast("Không đọc được ảnh này, hãy thử ảnh khác.");
-    }
-  }
-});
+      if (action === 'copy') {
+        copyText(target.dataset.copy || '');
+        return;
+      }
 
-    function uploadHeroImage(index) {
-      triggerFileUpload('image/*', (dataUrl) => {
-        appData.heroImages[index] = dataUrl;
-        saveData();
-        renderHeroImages();
-      });
-    }
+      // Các hành động chỉnh sửa bên dưới chỉ dành cho chủ sở hữu đã đăng nhập
+      if (!currentUser) return;
 
-    function uploadTranscriptProof() {
-      triggerFileUpload('image/*', (dataUrl) => {
-        appData.transcriptProof.media = dataUrl;
-        saveData();
+      if (action === 'upload-hero') {
+        const idx = Number(target.dataset.slot);
+        triggerFileUpload('image/*', async (publicUrl) => {
+          const oldUrl = appData.heroImages[idx];
+          appData.heroImages[idx] = publicUrl;
+          renderHeroImages();
+          await deleteOldStorageFile(oldUrl);
+          await persistDataToCloud(false);
+        });
+      } else if (action === 'upload-transcript') {
+        triggerFileUpload('image/*', async (publicUrl) => {
+          const oldUrl = appData.transcriptProof.media;
+          appData.transcriptProof.media = publicUrl;
+          renderGrades();
+          await deleteOldStorageFile(oldUrl);
+          await persistDataToCloud(false);
+        });
+      } else if (action === 'upload-award') {
+        const groupKey = target.dataset.group;
+        const frameIdx = Number(target.dataset.frame);
+        triggerFileUpload('image/*', async (publicUrl) => {
+          const frame = appData.awardGroups[groupKey]?.frames?.[frameIdx];
+          if (!frame) return;
+          const oldUrl = frame.media;
+          frame.media = publicUrl;
+          renderAwards();
+          await deleteOldStorageFile(oldUrl);
+          await persistDataToCloud(false);
+        });
+      } else if (action === 'upload-featured') {
+        const slotIdx = Number(target.dataset.slot);
+        triggerFileUpload('image/*,video/*', async (publicUrl, mediaType) => {
+          const slot = appData.featuredStartup.mediaSlots[slotIdx];
+          if (!slot) return;
+          const oldUrl = slot.media;
+          slot.media = publicUrl;
+          slot.mediaType = mediaType;
+          renderProjectsSection();
+          await deleteOldStorageFile(oldUrl);
+          await persistDataToCloud(false);
+        });
+      } else if (action === 'upload-project') {
+        const projIdx = Number(target.dataset.idx);
+        const slotIdx = Number(target.dataset.slot);
+        triggerFileUpload('image/*,video/*', async (publicUrl, mediaType) => {
+          const slot = appData.projects[projIdx]?.mediaSlots?.[slotIdx];
+          if (!slot) return;
+          const oldUrl = slot.media;
+          slot.media = publicUrl;
+          slot.mediaType = mediaType;
+          renderProjectsSection();
+          await deleteOldStorageFile(oldUrl);
+          await persistDataToCloud(false);
+        });
+      } else if (action === 'upload-showcase') {
+        const sectionKey = target.dataset.section;
+        const idx = Number(target.dataset.idx);
+        triggerFileUpload('image/*,video/*', async (publicUrl, mediaType) => {
+          const item = appData[sectionKey]?.[idx];
+          if (!item) return;
+          const oldUrl = item.media;
+          item.media = publicUrl;
+          item.mediaType = mediaType;
+          renderAll();
+          await deleteOldStorageFile(oldUrl);
+          await persistDataToCloud(false);
+        });
+      } else if (action === 'delete-grade') {
+        const idx = Number(target.dataset.idx);
+        appData.grades.splice(idx, 1);
         renderGrades();
-      });
-    }
+        saveData(false);
+      } else if (action === 'add-showcase') {
+        addShowcaseItem(target.dataset.section);
+      } else if (action === 'delete-showcase') {
+        deleteShowcaseItem(target.dataset.section, Number(target.dataset.idx));
+      }
+    });
 
-    function uploadAwardGroupImage(groupKey, frameIdx) {
-      triggerFileUpload('image/*', (dataUrl) => {
-        appData.awardGroups[groupKey].frames[frameIdx].media = dataUrl;
-        saveData();
-        renderAwards();
-      });
-    }
-
-    function uploadFeaturedStartupMedia(slotIdx) {
-      triggerFileUpload('image/*,video/*', (dataUrl, mediaType) => {
-        appData.featuredStartup.mediaSlots[slotIdx].media = dataUrl;
-        appData.featuredStartup.mediaSlots[slotIdx].mediaType = mediaType;
-        saveData();
-        renderProjectsSection();
-      });
-    }
-
-    function uploadProjectMedia(projIdx, slotIdx) {
-      triggerFileUpload('image/*,video/*', (dataUrl, mediaType) => {
-        appData.projects[projIdx].mediaSlots[slotIdx].media = dataUrl;
-        appData.projects[projIdx].mediaSlots[slotIdx].mediaType = mediaType;
-        saveData();
-        renderProjectsSection();
-      });
-    }
-
-    function uploadShowcaseMedia(sectionKey, index) {
-      triggerFileUpload('image/*,video/*', (dataUrl, mediaType) => {
-        appData[sectionKey][index].media = dataUrl;
-        appData[sectionKey][index].mediaType = mediaType;
-        saveData();
-        renderAll();
-      });
-    }
-
-    // Update handlers
-    function updateGrade(idx, field, val) {
-      appData.grades[idx][field] = val.trim();
-      saveData(true);
-    }
-
-    function addGradeRow() {
-      appData.grades.push({ subject: "[Môn học mới]", avg9: "0.0", note: "—" });
-      saveData();
+    document.getElementById('addGradeRowBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      appData.grades.push({ subject: '[Môn học mới]', avg9: '0.0', note: '—' });
       renderGrades();
-    }
-
-    function deleteGradeRow(idx) {
-      appData.grades.splice(idx, 1);
-      saveData();
-      renderGrades();
-    }
-
-    function updateTranscriptProof(field, val) {
-      appData.transcriptProof[field] = val.trim();
-      saveData(true);
-    }
-
-    function updateAwardGroupText(groupKey, field, val) {
-      appData.awardGroups[groupKey][field] = val.trim();
-      saveData(true);
-    }
-
-    function updateAwardFrameLabel(groupKey, frameIdx, val) {
-      appData.awardGroups[groupKey].frames[frameIdx].label = val.trim();
-      saveData(true);
-    }
-
-    function updateFeaturedStartup(field, val) {
-      appData.featuredStartup[field] = val.trim();
-      saveData(true);
-    }
-
-    function updateFeaturedStartupSlotLabel(slotIdx, val) {
-      appData.featuredStartup.mediaSlots[slotIdx].label = val.trim();
-      saveData(true);
-    }
-
-    function updateShowcaseField(sectionKey, idx, field, val) {
-      appData[sectionKey][idx][field] = val.trim();
-      saveData(true);
-    }
+      saveData(false);
+    });
 
     function addShowcaseItem(sectionKey) {
+      if (!currentUser) return;
       const defaults = {
         projects: {
-          tag: "Dự án mới",
-          date: "2026",
-          title: "[Tên dự án học tập]",
-          role: "[Vai trò]",
-          task: "[Nhiệm vụ]",
-          desc: "Mô tả sản phẩm và quá trình thực hiện.",
+          tag: 'Dự án mới',
+          date: '2026',
+          title: '[Tên dự án học tập]',
+          role: '[Vai trò]',
+          task: '[Nhiệm vụ]',
+          desc: 'Mô tả sản phẩm và quá trình thực hiện.',
           mediaSlots: [
-            { label: "Khung ảnh 01", media: "", mediaType: "" },
-            { label: "Khung ảnh 02", media: "", mediaType: "" }
+            { label: 'Khung ảnh 01', media: '', mediaType: '' },
+            { label: 'Khung ảnh 02', media: '', mediaType: '' }
           ]
         },
-        activities: { tag: "Câu lạc bộ", date: "2026", title: "[Tên hoạt động ngoại khóa]", role: "[Vai trò]", task: "[Kỹ năng rèn luyện]", desc: "Mô tả trải nghiệm và minh chứng tham gia.", media: "", mediaType: "" },
-        skills: { tag: "Ngoại ngữ", date: "2026", title: "[Tên chứng chỉ / Năng lực]", role: "[Điểm số / Mức độ]", task: "[Đơn vị cấp]", desc: "Mô tả chứng chỉ ngoại ngữ hoặc tin học.", media: "", mediaType: "" },
-        ethics: { tag: "Thiện nguyện", date: "2026", title: "[Hoạt động cộng đồng mới]", role: "[Vai trò]", task: "[Ý nghĩa / Giấy xác nhận]", desc: "Mô tả hoạt động thiện nguyện hoặc công tác xã hội.", media: "", mediaType: "" }
+        activities: { tag: 'Câu lạc bộ', date: '2026', title: '[Tên hoạt động ngoại khóa]', role: '[Vai trò]', task: '[Kỹ năng rèn luyện]', desc: 'Mô tả trải nghiệm và minh chứng tham gia.', media: '', mediaType: '' },
+        skills: { tag: 'Ngoại ngữ', date: '2026', title: '[Tên chứng chỉ / Năng lực]', role: '[Điểm số / Mức độ]', task: '[Đơn vị cấp]', desc: 'Mô tả chứng chỉ ngoại ngữ hoặc tin học.', media: '', mediaType: '' },
+        ethics: { tag: 'Thiện nguyện', date: '2026', title: '[Hoạt động cộng đồng mới]', role: '[Vai trò]', task: '[Ý nghĩa / Giấy xác nhận]', desc: 'Mô tả hoạt động thiện nguyện hoặc công tác xã hội.', media: '', mediaType: '' }
       };
+      if (!defaults[sectionKey]) return;
       appData[sectionKey].push(defaults[sectionKey]);
-      saveData();
       renderAll();
+      saveData(false);
     }
 
-    function deleteShowcaseItem(sectionKey, idx) {
+    async function deleteShowcaseItem(sectionKey, idx) {
+      if (!currentUser) return;
+      const removed = appData[sectionKey]?.[idx];
+      if (!removed) return;
       appData[sectionKey].splice(idx, 1);
-      saveData();
       renderAll();
+
+      // Xóa các file media cũ trong Storage nếu có
+      if (removed.media) {
+        await deleteOldStorageFile(removed.media);
+      }
+      if (Array.isArray(removed.mediaSlots)) {
+        for (const slot of removed.mediaSlots) {
+          if (slot.media) await deleteOldStorageFile(slot.media);
+        }
+      }
+      saveData(false);
     }
 
-    function exportPortfolioData() {
+    /* ========================================================================
+       XUẤT / NHẬP JSON, KHÔI PHỤC MẶC ĐỊNH & DI CHUYỂN DỮ LIỆU CŨ
+       ======================================================================== */
+    document.getElementById('exportJsonBtn').addEventListener('click', async () => {
+      await flushPendingSave();
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2661,48 +3125,255 @@ document.getElementById('globalFileInput').addEventListener('change', async (e) 
       a.download = 'bravy-portfolio-data.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Đã tải xuống file sao lưu JSON");
-    }
+      showToast('Đã tải xuống file sao lưu JSON');
+    });
+
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      document.getElementById('importJsonInput').click();
+    });
 
     document.getElementById('importJsonInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
-      if (!file) return;
+      e.target.value = '';
+      if (!file || !currentUser) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = async (ev) => {
         try {
-          appData = JSON.parse(ev.target.result);
-          saveData();
+          const parsed = JSON.parse(ev.target.result);
+          appData = normalizeAppData(parsed);
           renderAll();
-          showToast("Đã khôi phục dữ liệu từ JSON");
+          await persistDataToCloud(false);
+          showToast('Đã nhập JSON và lưu lên Supabase');
         } catch {
-          showToast("File JSON không hợp lệ");
+          showToast('File JSON không hợp lệ');
         }
       };
       reader.readAsText(file);
     });
 
-   async function resetPortfolioData() {
-  if (!confirm("Khôi phục toàn bộ nội dung và ảnh về trạng thái mặc định ban đầu?")) return;
-  await idbDel(STORAGE_KEY);
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
-}
+    document.getElementById('resetDataBtn').addEventListener('click', async () => {
+      if (!currentUser) {
+        showToast('Vui lòng đăng nhập để thực hiện thao tác này.');
+        return;
+      }
+      if (!confirm('Khôi phục toàn bộ nội dung về trạng thái mặc định ban đầu và lưu lên Cloud?')) return;
+      clearTimeout(saveDebounceTimer);
+      appData = structuredClone(defaultData);
+      renderAll();
+      await persistDataToCloud(false);
+      showToast('Đã khôi phục dữ liệu mặc định trên Cloud');
+    });
 
-    /* ======================================================================
-       UI INTERACTIONS
-       ====================================================================== */
-    document.getElementById('editModeBtn').addEventListener('click', function () {
-      const active = document.body.classList.toggle('edit-mode');
-      this.classList.toggle('active', active);
-      document.getElementById('editModeBtnText').textContent = active ? 'Xong' : 'Chỉnh sửa';
-      syncContentEditableState();
-      showToast(active ? "Đã bật chế độ Chỉnh sửa — Nhấn vào chữ hoặc ảnh để cập nhật" : "Đã thoát chế độ Chỉnh sửa");
+    // Đọc dữ liệu cũ từ IndexedDB hoặc localStorage (khóa 'bravy_portfolio_v2')
+    async function readLegacyBrowserData() {
+      let legacy = null;
+      try {
+        legacy = await new Promise((resolve) => {
+          const req = indexedDB.open(LEGACY_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(LEGACY_STORE_NAME)) {
+              req.result.createObjectStore(LEGACY_STORE_NAME);
+            }
+          };
+          req.onsuccess = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(LEGACY_STORE_NAME)) {
+              db.close();
+              resolve(null);
+              return;
+            }
+            const tx = db.transaction(LEGACY_STORE_NAME, 'readonly');
+            const getReq = tx.objectStore(LEGACY_STORE_NAME).get(LEGACY_STORAGE_KEY);
+            getReq.onsuccess = () => {
+              db.close();
+              resolve(getReq.result || null);
+            };
+            getReq.onerror = () => {
+              db.close();
+              resolve(null);
+            };
+          };
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        legacy = null;
+      }
+
+      if (!legacy) {
+        try {
+          const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (raw) legacy = JSON.parse(raw);
+        } catch {
+          legacy = null;
+        }
+      }
+      return legacy;
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const commaIdx = dataUrl.indexOf(',');
+      const header = dataUrl.slice(0, commaIdx);
+      const base64 = dataUrl.slice(commaIdx + 1);
+      const mimeMatch = header.match(/data:([^;]+);base64/i);
+      const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const extMap = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'image/webp': 'webp',
+        'image/gif': 'gif',
+        'video/mp4': 'mp4',
+        'video/webm': 'webm',
+        'video/quicktime': 'mov'
+      };
+      return {
+        blob: new Blob([bytes], { type: mime }),
+        mime,
+        ext: extMap[mime.toLowerCase()] || (mime.startsWith('video/') ? 'mp4' : 'jpg')
+      };
+    }
+
+    document.getElementById('migrateLegacyBtn').addEventListener('click', async () => {
+      if (!currentUser) {
+        showToast('Vui lòng đăng nhập để di chuyển dữ liệu cũ.');
+        return;
+      }
+
+      showToast('Đang kiểm tra dữ liệu cũ trên trình duyệt...', true);
+      const legacy = await readLegacyBrowserData();
+      if (!legacy) {
+        showToast('Không tìm thấy dữ liệu cũ trong trình duyệt này.');
+        return;
+      }
+
+      if (!confirm('Tìm thấy dữ liệu cũ trong trình duyệt. Bạn có muốn tải các ảnh/video base64 cũ lên Supabase Storage và lưu đồng bộ lên Cloud không?')) {
+        showToast('Đã hủy di chuyển dữ liệu.');
+        return;
+      }
+
+      const migrated = normalizeAppData(legacy);
+      let uploadedCount = 0;
+
+      async function migrateField(obj, key) {
+        const val = obj?.[key];
+        if (typeof val === 'string' && /^data:(image|video)\//i.test(val)) {
+          const { blob, mime, ext } = dataUrlToBlob(val);
+          showToast(`Đang tải tệp cũ #${uploadedCount + 1} lên Cloud...`, true);
+          const publicUrl = await uploadBlobToStorage(blob, ext, mime);
+          obj[key] = publicUrl;
+          uploadedCount++;
+        }
+      }
+
+      try {
+        for (let i = 0; i < migrated.heroImages.length; i++) {
+          await migrateField(migrated.heroImages, i);
+        }
+        await migrateField(migrated.transcriptProof, 'media');
+
+        for (const groupKey of Object.keys(migrated.awardGroups)) {
+          const frames = migrated.awardGroups[groupKey]?.frames || [];
+          for (const frame of frames) {
+            await migrateField(frame, 'media');
+          }
+        }
+
+        for (const slot of migrated.featuredStartup.mediaSlots || []) {
+          await migrateField(slot, 'media');
+        }
+
+        for (const proj of migrated.projects || []) {
+          for (const slot of proj.mediaSlots || []) {
+            await migrateField(slot, 'media');
+          }
+        }
+
+        for (const sec of ['activities', 'skills', 'ethics']) {
+          for (const item of migrated[sec] || []) {
+            await migrateField(item, 'media');
+          }
+        }
+
+        appData = migrated;
+        renderAll();
+        const saved = await persistDataToCloud(true);
+        if (saved) {
+          showToast(`Di chuyển thành công! Đã tải ${uploadedCount} tệp lên Cloud và lưu dữ liệu.`);
+        }
+      } catch (err) {
+        showToast('Lỗi khi di chuyển dữ liệu cũ: ' + (err.message || 'Không xác định'));
+      }
+    });
+
+    /* ========================================================================
+       SỰ KIỆN NAVBAR, LOGIN MODAL, LIGHTBOX, FILTER & SCROLL
+       ======================================================================== */
+    document.getElementById('editModeBtn').addEventListener('click', async () => {
+      if (!currentUser) {
+        openLoginModal();
+        return;
+      }
+      const willEnable = !document.body.classList.contains('edit-mode');
+      if (!willEnable) {
+        await flushPendingSave();
+      }
+      setEditMode(willEnable);
+      showToast(
+        willEnable
+          ? 'Đã bật chế độ Chỉnh sửa — Nhấn vào chữ hoặc ảnh để cập nhật'
+          : 'Đã thoát chế độ Chỉnh sửa'
+      );
+    });
+
+    document.getElementById('logoutNavBtn').addEventListener('click', logoutOwner);
+    document.getElementById('logoutToolbarBtn').addEventListener('click', logoutOwner);
+
+    document.getElementById('loginCancelBtn').addEventListener('click', closeLoginModal);
+    document.getElementById('loginModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeLoginModal();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!supabaseClient) return;
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const errBox = document.getElementById('loginError');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+
+      errBox.classList.remove('show');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang xác thực...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        currentUser = data.user || data.session?.user || null;
+        closeLoginModal();
+        updateAuthUI();
+        setEditMode(true);
+        document.getElementById('loginPassword').value = '';
+        showToast('Đăng nhập thành công — Đã bật chế độ Chỉnh sửa');
+      } catch (err) {
+        errBox.textContent = 'Đăng nhập thất bại: ' + (err.message || 'Sai email hoặc mật khẩu');
+        errBox.classList.add('show');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Đăng nhập';
+      }
     });
 
     document.getElementById('activityFilters').addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
-      document.querySelectorAll('#activityFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#activityFilters .filter-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       currentActivityFilter = btn.getAttribute('data-filter');
       renderShowcaseList('activities', 'activitiesContainer', currentActivityFilter);
@@ -2712,18 +3383,31 @@ document.getElementById('globalFileInput').addEventListener('change', async (e) 
       document.getElementById('navLinks').classList.toggle('open');
     });
 
-    document.querySelectorAll('.nav-links a').forEach(link => {
+    document.querySelectorAll('.nav-links a').forEach((link) => {
       link.addEventListener('click', () => {
         document.getElementById('navLinks').classList.remove('open');
       });
     });
 
     function openLightbox(src, type = 'image') {
+      const safeSrc = sanitizeMediaUrl(src);
+      if (!safeSrc) return;
       const box = document.getElementById('lightbox');
       const content = document.getElementById('lightboxContent');
-      content.innerHTML = type === 'video'
-        ? `<video src="${src}" controls autoplay></video>`
-        : `<img src="${src}" alt="Xem minh chứng" />`;
+      content.innerHTML = '';
+
+      if (type === 'video') {
+        const video = document.createElement('video');
+        video.src = safeSrc;
+        video.controls = true;
+        video.autoplay = true;
+        content.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = safeSrc;
+        img.alt = 'Xem minh chứng';
+        content.appendChild(img);
+      }
       box.classList.add('open');
     }
 
@@ -2731,6 +3415,18 @@ document.getElementById('globalFileInput').addEventListener('change', async (e) 
       document.getElementById('lightbox').classList.remove('open');
       document.getElementById('lightboxContent').innerHTML = '';
     }
+
+    document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeLoginModal();
+      }
+    });
 
     function copyText(text) {
       navigator.clipboard.writeText(text).then(() => showToast(`Đã sao chép: ${text}`));
@@ -2746,17 +3442,9 @@ document.getElementById('globalFileInput').addEventListener('change', async (e) 
       window.location.href = `mailto:hatridung.bb@gmail.com?subject=${subject}&body=${body}`;
     });
 
-    function escapeHtml(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     function initObservers() {
       const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
             revealObserver.unobserve(entry.target);
@@ -2764,29 +3452,48 @@ document.getElementById('globalFileInput').addEventListener('change', async (e) 
         });
       }, { threshold: 0.12 });
 
-      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
       const sections = document.querySelectorAll('main section[id]');
       const navLinks = document.querySelectorAll('.nav-links a');
       window.addEventListener('scroll', () => {
         let current = 'home';
-        sections.forEach(sec => {
+        sections.forEach((sec) => {
           if (window.scrollY >= sec.offsetTop - 140) {
             current = sec.getAttribute('id') === 'home-details' ? 'home' : sec.getAttribute('id');
           }
         });
-        navLinks.forEach(a => {
+        navLinks.forEach((a) => {
           a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
         });
       }, { passive: true });
     }
 
-   (async () => {
-  appData = await loadData();
-  renderAll();
-  initObservers();
-  if (navigator.storage?.persist) navigator.storage.persist();
-})();
+    /* ========================================================================
+       KHỞI TẠO ỨNG DỤNG
+       ======================================================================== */
+    (async () => {
+      // 1. Tải dữ liệu công khai từ Supabase (hoặc fallback defaultData)
+      appData = await loadData();
+      renderAll();
+      initObservers();
+
+      // 2. Kiểm tra phiên đăng nhập hiện tại
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient.auth.getSession();
+          currentUser = data?.session?.user || null;
+          updateAuthUI();
+
+          supabaseClient.auth.onAuthStateChange((_event, session) => {
+            currentUser = session?.user || null;
+            updateAuthUI();
+          });
+        } catch (err) {
+          console.warn('Không kiểm tra được phiên đăng nhập:', err);
+        }
+      }
+    })();
   </script>
 </body>
 </html>
